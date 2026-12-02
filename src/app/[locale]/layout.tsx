@@ -15,6 +15,7 @@ import { getSeoOverride } from "@/shared/seo/metadata";
 import { ogAlternateLocales, ogImageUrl, ogLocale } from "@/shared/seo/og";
 import { PageViewTracker } from "@/features/analytics/PageViewTracker";
 import { AnalyticsConsentBanner } from "@/features/analytics/AnalyticsConsentBanner";
+import { OpenAiAdsTracker } from "@/features/analytics/OpenAiAdsTracker";
 import { GtmInteractionTracker } from "@/features/analytics/GtmInteractionTracker";
 import { GtmRouteTracker } from "@/features/analytics/GtmRouteTracker";
 import { AttributionCapture } from "@/features/analytics/AttributionCapture";
@@ -144,13 +145,18 @@ export default async function LocaleLayout({
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() ?? "";
   const measurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID?.trim() ?? "";
   const analyticsConfigured = gtmId.startsWith("GTM-") && measurementId.startsWith("G-");
+  const adsConfigured = process.env.NEXT_PUBLIC_OPENAI_ADS_ENABLED === "true" && /^[A-Za-z0-9_-]{8,100}$/.test(process.env.NEXT_PUBLIC_OPENAI_ADS_PIXEL_ID?.trim() ?? "");
   const consentLabels = {
     title: consent("title"),
-    text: consent("text"),
+    text: consent(adsConfigured ? "adsIntro" : "text"),
     accept: consent("accept"),
     reject: consent("reject"),
     settings: consent("settings"),
     privacy: consent("privacy"),
+    adsTitle: consent("adsTitle"),
+    adsText: consent("adsText"),
+    save: consent("save"),
+    analyticsLabel: consent("analyticsLabel"),
   };
 
   return (
@@ -173,9 +179,10 @@ export default async function LocaleLayout({
               <GtmRouteTracker locale={locale} />
             </Suspense>
             <GtmInteractionTracker />
-            <AnalyticsConsentBanner labels={consentLabels} privacyHref={privacyHref} />
           </>
         ) : null}
+        {adsConfigured && <OpenAiAdsTracker />}
+        {(analyticsConfigured || adsConfigured) && <AnalyticsConsentBanner labels={consentLabels} privacyHref={privacyHref} adsConfigured={adsConfigured} />}
         <CustomCursor />
         <NextIntlClientProvider messages={clientMessages}>
           {children}

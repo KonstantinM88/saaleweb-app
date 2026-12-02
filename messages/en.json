@@ -33,7 +33,12 @@
     "accept": "Allow analytics",
     "reject": "Necessary only",
     "settings": "Privacy settings",
-    "privacy": "Privacy policy"
+    "privacy": "Privacy policy",
+    "adsIntro": "Choose separately whether to allow Google Analytics and optional measurement of our ChatGPT ads. Our own cookie-free statistics work independently.",
+    "adsTitle": "Allow ChatGPT advertising measurement",
+    "adsText": "Attributes successfully submitted inquiries to our ChatGPT ads. OpenAI receives measurement and connection data. The pixel uses cookies and may detect contact details, hash them in your browser and send them with the event. Optional and revocable at any time.",
+    "analyticsLabel": "Allow Google Analytics",
+    "save": "Save choices"
   },
   "AssistantWidget": {
     "aria": "Open the SaaleWeb AI assistant",

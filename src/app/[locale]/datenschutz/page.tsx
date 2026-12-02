@@ -9,6 +9,7 @@ import { breadcrumbSchema } from "@/shared/seo/schema";
 import { buildMetadata } from "@/shared/seo/metadata";
 import { LegalPage } from "@/widgets/legal/LegalPage";
 import { DATENSCHUTZ_CONTENT } from "@/widgets/legal/legalContent";
+import { withOpenAiAdsDisclosure } from "@/widgets/legal/openAiAdsDisclosure";
 
 export const revalidate = 3600;
 
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
 
-  const content = DATENSCHUTZ_CONTENT[locale as AppLocale];
+  const content = withOpenAiAdsDisclosure(DATENSCHUTZ_CONTENT[locale as AppLocale], locale as AppLocale);
   const languages = Object.fromEntries(
     routing.locales.map((targetLocale) => [
       targetLocale,
@@ -45,7 +46,7 @@ export default async function DatenschutzPage({ params }: { params: Promise<Para
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
-  const content = DATENSCHUTZ_CONTENT[locale as AppLocale];
+  const content = withOpenAiAdsDisclosure(DATENSCHUTZ_CONTENT[locale as AppLocale], locale as AppLocale);
   const pages = await getTranslations({ locale, namespace: "Pages" });
   const homePath = getPathname({ locale: locale as AppLocale, href: "/" });
   const pagePath = getPathname({ locale: locale as AppLocale, href: "/datenschutz" });

@@ -272,7 +272,7 @@ const datenschutzDe: LegalPageContent = {
     {
       title: "1. Überblick und Grundsätze",
       paragraphs: [
-        "Der Schutz Ihrer persönlichen Daten ist uns wichtig. Diese Website ist bewusst datensparsam aufgebaut. Wir verwenden keine Werbenetzwerke. Neben unserer eigenen cookielosen Reichweitenmessung setzen wir Google Analytics 4 über Google Tag Manager ausschließlich nach Ihrer Einwilligung und mit deaktivierter Werbepersonalisierung ein. Personenbezogene Daten verarbeiten wir nur, soweit dies für die Bereitstellung der Website, die Analyse mit Ihrer Einwilligung und die Bearbeitung Ihrer Anfragen erforderlich ist.",
+        "Der Schutz Ihrer persönlichen Daten ist uns wichtig. Diese Website ist bewusst datensparsam aufgebaut. Auf dieser Website werden keine Werbeanzeigen eingeblendet. Neben unserer eigenen cookielosen Reichweitenmessung setzen wir Google Analytics 4 über Google Tag Manager ausschließlich nach Ihrer Einwilligung und mit deaktivierter Werbepersonalisierung ein. Personenbezogene Daten verarbeiten wir nur, soweit dies für die Bereitstellung der Website, die Analyse mit Ihrer Einwilligung und die Bearbeitung Ihrer Anfragen erforderlich ist.",
         "Diese Erklärung informiert Sie gemäß der Datenschutz-Grundverordnung (DSGVO) darüber, welche Daten wir verarbeiten, zu welchen Zwecken, auf welcher Rechtsgrundlage und welche Rechte Ihnen zustehen.",
       ],
     },
@@ -400,7 +400,7 @@ const datenschutzEn: LegalPageContent = {
     {
       title: "1. Overview and principles",
       paragraphs: [
-        "Protecting your personal data matters to us. This website is deliberately data-minimal and does not use advertising networks. In addition to our own cookie-free audience measurement, we use Google Analytics 4 through Google Tag Manager only with your consent and with advertising personalisation disabled. We process personal data only where necessary to provide the website, perform consented analytics and handle your inquiries.",
+        "Protecting your personal data matters to us. This website is deliberately data-minimal and does not display advertisements. In addition to our own cookie-free audience measurement, we use Google Analytics 4 through Google Tag Manager only with your consent and with advertising personalisation disabled. We process personal data only where necessary to provide the website, perform consented analytics and handle your inquiries.",
         "In accordance with the General Data Protection Regulation (GDPR), this policy informs you about which data we process, for which purposes, on which legal basis, and which rights you have.",
       ],
     },
@@ -528,7 +528,7 @@ const datenschutzRu: LegalPageContent = {
     {
       title: "1. Обзор и принципы",
       paragraphs: [
-        "Защита ваших персональных данных важна для нас. Сайт построен по принципу минимизации данных и не использует рекламные сети. Помимо собственной аналитики без cookies, мы используем Google Analytics 4 через Google Tag Manager только с вашего согласия и с отключённой рекламной персонализацией. Персональные данные обрабатываются только в объёме, необходимом для работы сайта, согласованной аналитики и обработки обращений.",
+        "Защита ваших персональных данных важна для нас. Сайт построен по принципу минимизации данных; рекламные объявления на нём не размещаются. Помимо собственной аналитики без cookies, мы используем Google Analytics 4 через Google Tag Manager только с вашего согласия и с отключённой рекламной персонализацией. Персональные данные обрабатываются только в объёме, необходимом для работы сайта, согласованной аналитики и обработки обращений.",
         "В соответствии с Общим регламентом по защите данных (GDPR/DSGVO) эта политика информирует вас о том, какие данные мы обрабатываем, для каких целей, на каком правовом основании и какие права вам принадлежат.",
       ],
     },

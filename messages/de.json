@@ -33,7 +33,12 @@
     "accept": "Analyse erlauben",
     "reject": "Nur notwendige Funktionen",
     "settings": "Datenschutz-Einstellungen",
-    "privacy": "Datenschutzerklärung"
+    "privacy": "Datenschutzerklärung",
+    "adsIntro": "Sie entscheiden getrennt über Google Analytics und die optionale Messung unserer ChatGPT-Anzeigen. Unsere eigene cookielose Statistik bleibt davon unabhängig.",
+    "adsTitle": "ChatGPT-Werbemessung erlauben",
+    "adsText": "Ordnet erfolgreich gesendete Anfragen unseren ChatGPT-Anzeigen zu. OpenAI erhält Mess- und Verbindungsdaten. Das Pixel verwendet Cookies und kann erkannte Kontaktangaben im Browser hashen und mit dem Ereignis übermitteln. Freiwillig, jederzeit widerrufbar.",
+    "analyticsLabel": "Google Analytics erlauben",
+    "save": "Auswahl speichern"
   },
   "AssistantWidget": {
     "aria": "SaaleWeb KI-Assistent öffnen",

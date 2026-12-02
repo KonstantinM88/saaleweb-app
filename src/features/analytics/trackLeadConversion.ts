@@ -3,9 +3,11 @@
 import type { LeadConversionEvent } from "./attribution";
 import { trackGtmEvent } from "./gtm";
 import { trackEvent } from "./trackEvent";
+import { trackOpenAiAdsLead } from "./openaiAds";
 
 /** Emits only non-PII conversion dimensions after confirmed database creation. */
 export function trackLeadConversion(conversion: LeadConversionEvent, audit = false): void {
+  trackOpenAiAdsLead(conversion);
   const parameters = {
     form_name: conversion.formName,
     lead_source: conversion.leadSource,
