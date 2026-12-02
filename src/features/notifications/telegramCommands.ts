@@ -14,6 +14,7 @@ import {
   unblockAssistantTarget,
 } from "./telegramAssistant";
 import { buildHealthReport } from "./telegramHealth";
+import { buildOpenAiAdsReport } from "./telegramAds";
 import { buildSeoScoreReport } from "@/features/seo-monitor/seoScore";
 import {
   buildAiVisibilityReply,
@@ -37,6 +38,7 @@ const BUTTON_HEALTH = "🩺 Проверить сайт";
 const BUTTON_DAILY = "📊 Отчёт 24 часа";
 const BUTTON_WEEK = "📅 Недельный отчёт";
 const BUTTON_GA4 = "📈 GA4";
+const BUTTON_ADS = "📣 ChatGPT Ads";
 const BUTTON_AI = "🤖 AI-отчёт";
 const BUTTON_TOP = "🏆 Топ-страницы";
 const BUTTON_LEADS = "🎯 Заявки";
@@ -52,6 +54,7 @@ const TELEGRAM_COMMAND_MENU: TelegramBotCommand[] = [
   { command: "report", description: "Отчёт за последние 24 часа" },
   { command: "week", description: "Недельный отчёт" },
   { command: "ga4", description: "Google Analytics за 7 дней" },
+  { command: "ads", description: "ChatGPT Ads: расходы, клики и заявки" },
   { command: "ai", description: "AI-боты и AI-переходы" },
   { command: "visibility", description: "Упоминания в AI-поиске" },
   { command: "ask", description: "Спросить AI-аналитика" },
@@ -87,6 +90,7 @@ function helpText(): string {
     `${BUTTON_DAILY} — отчёт за последние 24 часа`,
     `${BUTTON_WEEK} — недельный отчёт по трафику, заявкам и AI-поиску`,
     `${BUTTON_GA4} — Google Analytics за 7 завершённых дней`,
+    `${BUTTON_ADS} — показы, клики, расходы и рекламные заявки`,
     `${BUTTON_AI} — отдельный отчёт по AI-ботам и AI-переходам`,
     `${BUTTON_TOP} — топ страниц, источники и SEO/GEO/AIO возможности`,
     `${BUTTON_LEADS} — последние заявки, статусы и источники`,
@@ -97,7 +101,7 @@ function helpText(): string {
     `${BUTTON_HELP} — показать это меню`,
     "",
     "Текстовые команды:",
-    "/health, /report, /week, /ga4, /ai, /top, /leads, /seo, /visibility, /indexnow, /assistant, /ask, /help",
+    "/health, /report, /week, /ga4, /ads, /ai, /top, /leads, /seo, /visibility, /indexnow, /assistant, /ask, /help",
     "/seo new — пересчитать SEO Score без кэша",
     "/indexnow — отправить изменённые приоритетные страницы в Bing и участвующие поисковые системы",
     "/ask <вопрос> — получить безопасный AI-анализ агрегированной статистики",
@@ -116,6 +120,7 @@ function normalizeCommand(text: string): string {
     [BUTTON_DAILY]: "/report",
     [BUTTON_WEEK]: "/week",
     [BUTTON_GA4]: "/ga4",
+    [BUTTON_ADS]: "/ads",
     [BUTTON_AI]: "/ai",
     [BUTTON_TOP]: "/top",
     [BUTTON_LEADS]: "/leads",
@@ -182,6 +187,10 @@ export async function handleTelegramCommand(
 
   if (command === "/ga4") {
     return sendWithMenu(chatId, await buildGa4Report());
+  }
+
+  if (command === "/ads") {
+    return sendWithMenu(chatId, await buildOpenAiAdsReport());
   }
 
   if (command === "/ai") {

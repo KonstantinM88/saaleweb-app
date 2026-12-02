@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-02T02:55:31.474Z",
+  "accountId": "adacct_6ad14ceeefbc819eb8f9ff59b72cb3e2",
+  "campaignId": "cmpn_947c487ad9f88190b49fc975430101a1",
+  "groupId": "adgrp_5a6e12788f3c8190afa88c61007d665f",
+  "changed": true,
+  "authorization": "Owner requested mandatory German version on 2026-12-02",
+  "beforeHints": [
+    "Для компаний в Германии",
+    "которым нужен современный сайт и локальное SEO.",
+    "Для бизнеса в Галле (Заале)",
+    "который хочет больше запросов с сайта.",
+    "Для предпринимателей",
+    "которым важен фиксированный бюджет и быстрый ответ.",
+    "Для тех",
+    "кто ищет вебагентство с личным контактом и KI-оптимизацией."
+  ],
+  "afterHints": [
+    "Unternehmen in Halle (Saale) und Umgebung, die eine professionelle Website erstellen lassen möchten.",
+    "Kleine Unternehmen, die ihre veraltete Website modernisieren und mehr qualifizierte Anfragen erhalten möchten.",
+    "Lokale Dienstleister, die Webdesign mit lokaler Suchmaschinenoptimierung verbinden möchten.",
+    "Unternehmen, die Terminbuchungen, Kontaktanfragen oder wiederkehrende Abläufe auf ihrer Website automatisieren möchten.",
+    "Unternehmen, die ihre Website für Suchmaschinen und KI-gestützte Suche verständlicher aufbereiten möchten."
+  ],
+  "biddingUnchanged": true,
+  "campaignBudgetUnchanged": {
+    "lifetime_spend_limit_micros": 70000000
+  },
+  "campaignTargetingUnchanged": {
+    "locations": {
+      "include": [
+        {
+          "id": "10015470",
+          "type": "postal_code",
+          "country_code": "DE",
+          "name": "06110",
+          "region_code": "06110"
+        }
+      ]
+    }
+  },
+  "statusUnchanged": true,
+  "conversionBindingUnchanged": true
+}

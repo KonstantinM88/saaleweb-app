@@ -1,0 +1,258 @@
+{
+  "checkedAt": "2026-12-02T03:02:59.949Z",
+  "authorization": "Owner chose EUR10 x10days; all Halle and Saalekreis on 2026-12-02",
+  "requestFields": [
+    "targeting"
+  ],
+  "status": 200,
+  "applied": true,
+  "budgetAndScheduleUnchanged": true,
+  "after": {
+    "id": "cmpn_947c487ad9f88190b49fc975430101a1",
+    "created_at": 1792102091,
+    "status": "active",
+    "advertiser_phone_verification_required": false,
+    "agent_destination_id": null,
+    "agent_destination_source": null,
+    "bidding_type": "clicks",
+    "billing_event_type": "click",
+    "budget": {
+      "lifetime_spend_limit_micros": 70000000
+    },
+    "business_agent_id": null,
+    "conversion_event_setting_ids": [
+      "6b0f67743d10819e8de64e6f9cc19cdf"
+    ],
+    "conversion_event_settings_automatically_attached": false,
+    "description": null,
+    "end_time": null,
+    "geographic_targeting_blocked": false,
+    "landing_page_configuration": null,
+    "mode": null,
+    "name": "SaaleWeb",
+    "objective": "clicks",
+    "pause_context": null,
+    "product_feed_id": null,
+    "review_resume_confirmation": null,
+    "scheduled_restart": null,
+    "serving_issues": [],
+    "start_time": 1792102082,
+    "targeting": {
+      "locations": {
+        "include": [
+          {
+            "id": "10015469",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06108",
+            "region_code": "06108"
+          },
+          {
+            "id": "10015470",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06110",
+            "region_code": "06110"
+          },
+          {
+            "id": "10015471",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06112",
+            "region_code": "06112"
+          },
+          {
+            "id": "10015472",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06114",
+            "region_code": "06114"
+          },
+          {
+            "id": "10015473",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06116",
+            "region_code": "06116"
+          },
+          {
+            "id": "10015474",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06118",
+            "region_code": "06118"
+          },
+          {
+            "id": "10015475",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06120",
+            "region_code": "06120"
+          },
+          {
+            "id": "10015476",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06122",
+            "region_code": "06122"
+          },
+          {
+            "id": "10015477",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06124",
+            "region_code": "06124"
+          },
+          {
+            "id": "10015478",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06126",
+            "region_code": "06126"
+          },
+          {
+            "id": "10015479",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06128",
+            "region_code": "06128"
+          },
+          {
+            "id": "10015480",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06130",
+            "region_code": "06130"
+          },
+          {
+            "id": "10015481",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06132",
+            "region_code": "06132"
+          },
+          {
+            "id": "10015482",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06179",
+            "region_code": "06179"
+          },
+          {
+            "id": "10015483",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06184",
+            "region_code": "06184"
+          },
+          {
+            "id": "10015484",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06188",
+            "region_code": "06188"
+          },
+          {
+            "id": "10015485",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06193",
+            "region_code": "06193"
+          },
+          {
+            "id": "10015486",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06198",
+            "region_code": "06198"
+          },
+          {
+            "id": "10015487",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06217",
+            "region_code": "06217"
+          },
+          {
+            "id": "10015488",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06231",
+            "region_code": "06231"
+          },
+          {
+            "id": "10015489",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06237",
+            "region_code": "06237"
+          },
+          {
+            "id": "10015490",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06242",
+            "region_code": "06242"
+          },
+          {
+            "id": "10015491",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06246",
+            "region_code": "06246"
+          },
+          {
+            "id": "10015492",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06249",
+            "region_code": "06249"
+          },
+          {
+            "id": "10015494",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06255",
+            "region_code": "06255"
+          },
+          {
+            "id": "10015495",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06258",
+            "region_code": "06258"
+          },
+          {
+            "id": "10015496",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06259",
+            "region_code": "06259"
+          },
+          {
+            "id": "10015497",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06268",
+            "region_code": "06268"
+          },
+          {
+            "id": "10015498",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06279",
+            "region_code": "06279"
+          },
+          {
+            "id": "10015545",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06632",
+            "region_code": "06632"
+          }
+        ]
+      }
+    },
+    "updated_at": 1796180580
+  }
+}

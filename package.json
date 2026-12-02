@@ -27,7 +27,8 @@
     "assistant:test-profile": "tsx scripts/test-assistant-profile.ts",
     "attribution:test": "tsx scripts/test-lead-attribution.ts",
     "newsletter:test": "node --conditions=react-server --import tsx scripts/test-newsletter-security.ts",
-    "telegram:report:test": "node --conditions=react-server --import tsx scripts/test-telegram-report.ts"
+    "telegram:report:test": "node --conditions=react-server --import tsx scripts/test-telegram-report.ts",
+    "ads:report:test": "node --conditions=react-server --import tsx scripts/test-openai-ads-report.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

@@ -1,0 +1,1132 @@
+{
+  "preparedAt": "2026-12-02T03:02:04.923Z",
+  "authorization": "Owner chose EUR10 x10days; all Halle and Saalekreis on 2026-12-02",
+  "accountId": "adacct_6ad14ceeefbc819eb8f9ff59b72cb3e2",
+  "campaignId": "cmpn_947c487ad9f88190b49fc975430101a1",
+  "sourceUrls": [
+    "https://openplzapi.org/de/Districts/15002/Localities?page=1&pageSize=50",
+    "https://openplzapi.org/de/Districts/15088/Localities?page=1&pageSize=50",
+    "https://developers.openai.com/ads/location-targeting",
+    "https://developers.openai.com/ads/bidding-and-budgets"
+  ],
+  "hallLocalities": [
+    {
+      "postalCode": "06108",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06110",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06112",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06114",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06116",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06118",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06120",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06122",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06124",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06126",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06128",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06130",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06132",
+      "name": "Halle (Saale)",
+      "municipality": {
+        "key": "15002000",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "district": {
+        "key": "15002",
+        "name": "Halle (Saale), Stadt",
+        "type": "Kreisfreie Stadt"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    }
+  ],
+  "saalekreisLocalities": [
+    {
+      "postalCode": "06116",
+      "name": "Landsberg",
+      "municipality": {
+        "key": "15088195",
+        "name": "Landsberg, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06179",
+      "name": "Teutschenthal",
+      "municipality": {
+        "key": "15088365",
+        "name": "Teutschenthal",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06184",
+      "name": "Kabelsketal",
+      "municipality": {
+        "key": "15088150",
+        "name": "Kabelsketal",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06188",
+      "name": "Landsberg",
+      "municipality": {
+        "key": "15088195",
+        "name": "Landsberg, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06193",
+      "name": "Petersberg",
+      "municipality": {
+        "key": "15088295",
+        "name": "Petersberg",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06193",
+      "name": "Wettin-Löbejün",
+      "municipality": {
+        "key": "15088216",
+        "name": "Wettin-Löbejün, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06198",
+      "name": "Salzatal",
+      "municipality": {
+        "key": "15088319",
+        "name": "Salzatal",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06217",
+      "name": "Merseburg",
+      "municipality": {
+        "key": "15088220",
+        "name": "Merseburg, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06231",
+      "name": "Bad Dürrenberg",
+      "municipality": {
+        "key": "15088020",
+        "name": "Bad Dürrenberg, Solestadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06237",
+      "name": "Leuna",
+      "municipality": {
+        "key": "15088205",
+        "name": "Leuna, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06242",
+      "name": "Braunsbedra",
+      "municipality": {
+        "key": "15088065",
+        "name": "Braunsbedra, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06246",
+      "name": "Goethestadt Bad Lauchstädt",
+      "municipality": {
+        "key": "15088025",
+        "name": "Bad Lauchstädt, Goethestadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06249",
+      "name": "Mücheln (Geiseltal)",
+      "municipality": {
+        "key": "15088235",
+        "name": "Mücheln (Geiseltal), Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06255",
+      "name": "Mücheln (Geiseltal)",
+      "municipality": {
+        "key": "15088235",
+        "name": "Mücheln (Geiseltal), Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06258",
+      "name": "Schkopau",
+      "municipality": {
+        "key": "15088330",
+        "name": "Schkopau",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06259",
+      "name": "Braunsbedra",
+      "municipality": {
+        "key": "15088065",
+        "name": "Braunsbedra, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06268",
+      "name": "Barnstädt",
+      "municipality": {
+        "key": "15088030",
+        "name": "Barnstädt",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06268",
+      "name": "Mücheln (Geiseltal)",
+      "municipality": {
+        "key": "15088235",
+        "name": "Mücheln (Geiseltal), Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06268",
+      "name": "Nemsdorf-Göhrendorf",
+      "municipality": {
+        "key": "15088250",
+        "name": "Nemsdorf-Göhrendorf",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06268",
+      "name": "Obhausen",
+      "municipality": {
+        "key": "15088265",
+        "name": "Obhausen",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06268",
+      "name": "Querfurt",
+      "municipality": {
+        "key": "15088305",
+        "name": "Querfurt, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06268",
+      "name": "Steigra",
+      "municipality": {
+        "key": "15088355",
+        "name": "Steigra",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06279",
+      "name": "Farnstädt",
+      "municipality": {
+        "key": "15088100",
+        "name": "Farnstädt",
+        "type": "Kreisangehörige Gemeinde"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06279",
+      "name": "Schraplau",
+      "municipality": {
+        "key": "15088340",
+        "name": "Schraplau, Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    },
+    {
+      "postalCode": "06632",
+      "name": "Mücheln (Geiseltal)",
+      "municipality": {
+        "key": "15088235",
+        "name": "Mücheln (Geiseltal), Stadt",
+        "type": "Stadt"
+      },
+      "district": {
+        "key": "15088",
+        "name": "Saalekreis",
+        "type": "Landkreis"
+      },
+      "federalState": {
+        "key": "15",
+        "name": "Sachsen-Anhalt"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "10015469",
+      "type": "postal_code",
+      "canonical_name": "06108, Halle, Germany",
+      "country_code": "DE",
+      "name": "06108",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06108"
+    },
+    {
+      "id": "10015470",
+      "type": "postal_code",
+      "canonical_name": "06110, Halle, Germany",
+      "country_code": "DE",
+      "name": "06110",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06110"
+    },
+    {
+      "id": "10015471",
+      "type": "postal_code",
+      "canonical_name": "06112, Halle, Germany",
+      "country_code": "DE",
+      "name": "06112",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06112"
+    },
+    {
+      "id": "10015472",
+      "type": "postal_code",
+      "canonical_name": "06114, Halle, Germany",
+      "country_code": "DE",
+      "name": "06114",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06114"
+    },
+    {
+      "id": "10015473",
+      "type": "postal_code",
+      "canonical_name": "06116, Halle, Germany",
+      "country_code": "DE",
+      "name": "06116",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06116"
+    },
+    {
+      "id": "10015474",
+      "type": "postal_code",
+      "canonical_name": "06118, Halle, Germany",
+      "country_code": "DE",
+      "name": "06118",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06118"
+    },
+    {
+      "id": "10015475",
+      "type": "postal_code",
+      "canonical_name": "06120, Lieskau, Germany",
+      "country_code": "DE",
+      "name": "06120",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06120"
+    },
+    {
+      "id": "10015476",
+      "type": "postal_code",
+      "canonical_name": "06122, Halle, Germany",
+      "country_code": "DE",
+      "name": "06122",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06122"
+    },
+    {
+      "id": "10015477",
+      "type": "postal_code",
+      "canonical_name": "06124, Halle, Germany",
+      "country_code": "DE",
+      "name": "06124",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06124"
+    },
+    {
+      "id": "10015478",
+      "type": "postal_code",
+      "canonical_name": "06126, Halle, Germany",
+      "country_code": "DE",
+      "name": "06126",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06126"
+    },
+    {
+      "id": "10015479",
+      "type": "postal_code",
+      "canonical_name": "06128, Halle, Germany",
+      "country_code": "DE",
+      "name": "06128",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06128"
+    },
+    {
+      "id": "10015480",
+      "type": "postal_code",
+      "canonical_name": "06130, Halle, Germany",
+      "country_code": "DE",
+      "name": "06130",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06130"
+    },
+    {
+      "id": "10015481",
+      "type": "postal_code",
+      "canonical_name": "06132, Halle, Germany",
+      "country_code": "DE",
+      "name": "06132",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06132"
+    },
+    {
+      "id": "10015482",
+      "type": "postal_code",
+      "canonical_name": "06179, Angersdorf, Germany",
+      "country_code": "DE",
+      "name": "06179",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06179"
+    },
+    {
+      "id": "10015483",
+      "type": "postal_code",
+      "canonical_name": "06184, Dieskau, Germany",
+      "country_code": "DE",
+      "name": "06184",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06184"
+    },
+    {
+      "id": "10015484",
+      "type": "postal_code",
+      "canonical_name": "06188, Brachstedt, Germany",
+      "country_code": "DE",
+      "name": "06188",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06188"
+    },
+    {
+      "id": "10015485",
+      "type": "postal_code",
+      "canonical_name": "06193, Gutenberg, Germany",
+      "country_code": "DE",
+      "name": "06193",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06193"
+    },
+    {
+      "id": "10015486",
+      "type": "postal_code",
+      "canonical_name": "06198, Beesenstedt, Germany",
+      "country_code": "DE",
+      "name": "06198",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06198"
+    },
+    {
+      "id": "10015487",
+      "type": "postal_code",
+      "canonical_name": "06217, Beuna, Germany",
+      "country_code": "DE",
+      "name": "06217",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06217"
+    },
+    {
+      "id": "10015488",
+      "type": "postal_code",
+      "canonical_name": "06231, Bad Dürrenberg, Germany",
+      "country_code": "DE",
+      "name": "06231",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06231"
+    },
+    {
+      "id": "10015489",
+      "type": "postal_code",
+      "canonical_name": "06237, Leuna, Germany",
+      "country_code": "DE",
+      "name": "06237",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06237"
+    },
+    {
+      "id": "10015490",
+      "type": "postal_code",
+      "canonical_name": "06242, Braunsbedra, Germany",
+      "country_code": "DE",
+      "name": "06242",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06242"
+    },
+    {
+      "id": "10015491",
+      "type": "postal_code",
+      "canonical_name": "06246, Bad Lauchstädt, Germany",
+      "country_code": "DE",
+      "name": "06246",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06246"
+    },
+    {
+      "id": "10015492",
+      "type": "postal_code",
+      "canonical_name": "06249, Mücheln (Geiseltal), Germany",
+      "country_code": "DE",
+      "name": "06249",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06249"
+    },
+    {
+      "id": "10015494",
+      "type": "postal_code",
+      "canonical_name": "06255, Schafstädt, Germany",
+      "country_code": "DE",
+      "name": "06255",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06255"
+    },
+    {
+      "id": "10015495",
+      "type": "postal_code",
+      "canonical_name": "06258, Schkopau, Germany",
+      "country_code": "DE",
+      "name": "06258",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06258"
+    },
+    {
+      "id": "10015496",
+      "type": "postal_code",
+      "canonical_name": "06259, Frankleben, Germany",
+      "country_code": "DE",
+      "name": "06259",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06259"
+    },
+    {
+      "id": "10015497",
+      "type": "postal_code",
+      "canonical_name": "06268, Albersroda, Germany",
+      "country_code": "DE",
+      "name": "06268",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06268"
+    },
+    {
+      "id": "10015498",
+      "type": "postal_code",
+      "canonical_name": "06279, Alberstedt, Germany",
+      "country_code": "DE",
+      "name": "06279",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06279"
+    },
+    {
+      "id": "10015545",
+      "type": "postal_code",
+      "canonical_name": "06632, Balgstädt, Germany",
+      "country_code": "DE",
+      "name": "06632",
+      "parent_country": "Germany",
+      "parent_id": null,
+      "region_code": "06632"
+    }
+  ],
+  "geographyLimitation": "Postal zones cover the listed municipalities; their boundaries are not guaranteed identical to district boundaries, especially shared codes.",
+  "before": {
+    "budget": {
+      "lifetime_spend_limit_micros": 70000000
+    },
+    "targeting": {
+      "locations": {
+        "include": [
+          {
+            "id": "10015470",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06110",
+            "region_code": "06110"
+          }
+        ]
+      }
+    },
+    "start_time": 1792102082,
+    "end_time": null,
+    "status": "active",
+    "bidding_type": "clicks",
+    "conversion_event_setting_ids": [
+      "6b0f67743d10819e8de64e6f9cc19cdf"
+    ]
+  },
+  "proposed": {
+    "budget": {
+      "daily_spend_limit_micros": 10000000
+    },
+    "start_time": 1796252400,
+    "end_time": 1797116400,
+    "targeting": {
+      "locations": {
+        "include": [
+          {
+            "id": "10015469"
+          },
+          {
+            "id": "10015470"
+          },
+          {
+            "id": "10015471"
+          },
+          {
+            "id": "10015472"
+          },
+          {
+            "id": "10015473"
+          },
+          {
+            "id": "10015474"
+          },
+          {
+            "id": "10015475"
+          },
+          {
+            "id": "10015476"
+          },
+          {
+            "id": "10015477"
+          },
+          {
+            "id": "10015478"
+          },
+          {
+            "id": "10015479"
+          },
+          {
+            "id": "10015480"
+          },
+          {
+            "id": "10015481"
+          },
+          {
+            "id": "10015482"
+          },
+          {
+            "id": "10015483"
+          },
+          {
+            "id": "10015484"
+          },
+          {
+            "id": "10015485"
+          },
+          {
+            "id": "10015486"
+          },
+          {
+            "id": "10015487"
+          },
+          {
+            "id": "10015488"
+          },
+          {
+            "id": "10015489"
+          },
+          {
+            "id": "10015490"
+          },
+          {
+            "id": "10015491"
+          },
+          {
+            "id": "10015492"
+          },
+          {
+            "id": "10015494"
+          },
+          {
+            "id": "10015495"
+          },
+          {
+            "id": "10015496"
+          },
+          {
+            "id": "10015497"
+          },
+          {
+            "id": "10015498"
+          },
+          {
+            "id": "10015545"
+          }
+        ]
+      }
+    }
+  },
+  "plannedEUR": 100
+}

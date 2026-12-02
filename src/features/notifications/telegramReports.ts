@@ -11,6 +11,7 @@ import type { LeadNotification } from "./mailer";
 import { buildDailySearchInsights } from "./telegramSearchInsights";
 import { loadTelegramTraffic } from "./telegramTraffic";
 import { renderTelegramTrafficChart } from "./telegramTrafficChart";
+import { buildOpenAiAdsReport } from "./telegramAds";
 import { trafficCalendarLines, trafficChange, type TelegramTrafficSnapshot } from "./trafficSummary";
 import { shiftCalendarDate, shortCalendarDate } from "@/shared/lib/reportCalendar";
 import {
@@ -1152,9 +1153,11 @@ export async function sendDailySiteReportDetailed(
 
 export async function buildSiteReportBundle(period: "daily" | "weekly", now = new Date()) {
   const traffic = await loadTelegramTraffic(now);
-  const text = period === "daily"
+  const siteText = period === "daily"
     ? await buildDailySiteReport(now, traffic)
     : await buildWeeklySiteReport(now, traffic);
+  const adsText = await buildOpenAiAdsReport(now);
+  const text = `${siteText}\n\n${adsText}`;
   const png = traffic ? await renderTelegramTrafficChart(traffic) : null;
   return {
     text: png ? text : `📊 Диаграмма временно недоступна; ниже приведён текстовый отчёт.\n\n${text}`,

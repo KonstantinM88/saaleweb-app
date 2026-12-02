@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-12-02T03:20:17.459Z",
+  "isolatedAdsTests": 12,
+  "existingTelegramTests": 10,
+  "typecheck": "passed",
+  "lint": "passed",
+  "webpackBuild": "passed, 250 pages",
+  "clientAssetsScanned": 120,
+  "adsCredentialsInClientAssets": false,
+  "envIgnored": true,
+  "envTracked": false,
+  "liveReadOnlyReport": {
+    "expectedAccountConfirmed": true,
+    "deliveryRows": 14,
+    "conversionRows": 14,
+    "explicitZeroRows": true,
+    "unchangedSchedule": "2026-12-03 through 2026-12-09 Europe/Berlin; exclusive end Dec10 midnight"
+  },
+  "realTelegramMessagesSent": 0,
+  "productionReportDeployed": false,
+  "startTodayMutation": "automatic approval rejected before execution: blocked by policy; not retried"
+}

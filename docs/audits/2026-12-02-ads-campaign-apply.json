@@ -1,0 +1,99 @@
+{
+  "checkedAt": "2026-12-02T03:02:34.846Z",
+  "status": 400,
+  "applied": false,
+  "error": {
+    "message": "400: Daily campaign budget must be at least 15000000 micros.",
+    "type": "server_error",
+    "param": null,
+    "code": null
+  },
+  "before": {
+    "id": "cmpn_947c487ad9f88190b49fc975430101a1",
+    "created_at": 1792102091,
+    "status": "active",
+    "agent_destination_id": null,
+    "agent_destination_source": null,
+    "bidding_type": "clicks",
+    "billing_event_type": "click",
+    "budget": {
+      "lifetime_spend_limit_micros": 70000000
+    },
+    "business_agent_id": null,
+    "conversion_event_setting_ids": [
+      "6b0f67743d10819e8de64e6f9cc19cdf"
+    ],
+    "conversion_event_settings_automatically_attached": false,
+    "description": null,
+    "end_time": null,
+    "landing_page_configuration": null,
+    "mode": null,
+    "name": "SaaleWeb",
+    "objective": "clicks",
+    "pause_context": null,
+    "product_feed_id": null,
+    "review_resume_confirmation": null,
+    "scheduled_restart": null,
+    "start_time": 1792102082,
+    "targeting": {
+      "locations": {
+        "include": [
+          {
+            "id": "10015470",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06110",
+            "region_code": "06110"
+          }
+        ]
+      }
+    },
+    "updated_at": 1796178341
+  },
+  "after": {
+    "id": "cmpn_947c487ad9f88190b49fc975430101a1",
+    "created_at": 1792102091,
+    "status": "active",
+    "advertiser_phone_verification_required": false,
+    "agent_destination_id": null,
+    "agent_destination_source": null,
+    "bidding_type": "clicks",
+    "billing_event_type": "click",
+    "budget": {
+      "lifetime_spend_limit_micros": 70000000
+    },
+    "business_agent_id": null,
+    "conversion_event_setting_ids": [
+      "6b0f67743d10819e8de64e6f9cc19cdf"
+    ],
+    "conversion_event_settings_automatically_attached": false,
+    "description": null,
+    "end_time": null,
+    "geographic_targeting_blocked": false,
+    "landing_page_configuration": null,
+    "mode": null,
+    "name": "SaaleWeb",
+    "objective": "clicks",
+    "pause_context": null,
+    "product_feed_id": null,
+    "review_resume_confirmation": null,
+    "scheduled_restart": null,
+    "serving_issues": [],
+    "start_time": 1792102082,
+    "targeting": {
+      "locations": {
+        "include": [
+          {
+            "id": "10015470",
+            "type": "postal_code",
+            "country_code": "DE",
+            "name": "06110",
+            "region_code": "06110"
+          }
+        ]
+      }
+    },
+    "updated_at": 1796178341
+  },
+  "rejectedMutationControlsUnchanged": true
+}
