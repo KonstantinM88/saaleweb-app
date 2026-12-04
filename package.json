@@ -28,7 +28,10 @@
     "attribution:test": "tsx scripts/test-lead-attribution.ts",
     "newsletter:test": "node --conditions=react-server --import tsx scripts/test-newsletter-security.ts",
     "telegram:report:test": "node --conditions=react-server --import tsx scripts/test-telegram-report.ts",
-    "ads:report:test": "node --conditions=react-server --import tsx scripts/test-openai-ads-report.ts"
+    "ads:report:test": "node --conditions=react-server --import tsx scripts/test-openai-ads-report.ts",
+    "ads:conversions:test": "node --conditions=react-server --import tsx scripts/test-openai-conversions.ts",
+    "ads:conversions:status": "node scripts/openai-conversions-worker.mjs --status",
+    "ads:conversions:flush": "node scripts/openai-conversions-worker.mjs --flush"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",
@@ -47,7 +50,7 @@
     "lucide-react": "^0.469.0",
     "next": "16.4.6",
     "next-intl": "^4.14.9",
-    "nodemailer": "^10.2.1",
+    "nodemailer": "^10.6.3",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
@@ -80,13 +83,15 @@
     "postcss": "8.5.31",
     "js-yaml": "4.3.2",
     "fast-uri": "3.1.9",
-    "undici": "6.29.1",
+    "undici": "6.29.2",
+    "cross-spawn": "7.1.2",
+    "flatted": "3.6.1",
     "@vercel/cli-config": {
       "zod": "4.6.7"
     },
     "deepmerge-ts": "8.0.2",
     "effect": "3.22.1",
-    "mysql2": "3.24.5",
+    "mysql2": "3.26.1",
     "nanoid": "3.3.18",
     "postcss-selector-parser": "7.1.6",
     "source-map-js": "1.2.2",

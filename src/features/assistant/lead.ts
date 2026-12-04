@@ -11,6 +11,8 @@ import {
   normalizeLeadAttribution,
 } from "@/features/analytics/attribution.server";
 import type { LeadAttributionPayload, LeadConversionEvent } from "@/features/analytics/attribution";
+import { enqueueLeadConversion, type ConsentContext } from "@/features/analytics/openaiConversions";
+import { scheduleLeadConversions } from "@/features/analytics/scheduleConversions";
 import type { AssistantSalesProfile } from "./profile";
 
 export type AssistantLeadResult = {
@@ -49,12 +51,14 @@ export async function createAssistantLead({
   locale,
   pagePath,
   attribution: attributionPayload,
+  adsConsent,
 }: {
   conversationId: string;
   profile: AssistantSalesProfile;
   locale: AppLocale;
   pagePath?: string;
   attribution?: LeadAttributionPayload;
+  adsConsent?: ConsentContext;
 }): Promise<AssistantLeadResult> {
   if (!profile.contactRequested || (!profile.phone && !profile.email)) return { created: false };
 
@@ -101,10 +105,12 @@ export async function createAssistantLead({
         return { created: false as const, leadId: current?.leadId || undefined };
       }
 
-      return { created: true as const, leadId: lead.id };
+      const openAiEventId = await enqueueLeadConversion(tx, lead.id, adsConsent, attribution.conversionPage);
+      return { created: true as const, leadId: lead.id, openAiEventId };
     });
 
     if (!result.created) return result;
+    if (result.openAiEventId) scheduleLeadConversions();
 
     const notification: LeadNotification = {
       ...leadData,
@@ -136,7 +142,7 @@ export async function createAssistantLead({
     });
     return {
       ...result,
-      conversion: leadConversionEvent(attribution, "ai_assistant", locale),
+      conversion: { ...leadConversionEvent(attribution, "ai_assistant", locale), openAiEventId: result.openAiEventId },
     };
   } catch (error) {
     console.error("[assistant] Lead conversion failed.", {

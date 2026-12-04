@@ -2,6 +2,8 @@ import "server-only";
 
 import { fetchOpenAiAdsSnapshot, type AdsDay, type AdsDelivery, type OpenAiAdsSnapshot } from "@/features/analytics/openaiAdsReporting";
 import { shortCalendarDate } from "@/shared/lib/reportCalendar";
+import { conversionsConfiguration, conversionsHealth } from "@/features/analytics/openaiConversions";
+import { prisma } from "@/lib/prisma";
 
 const number = (value: number | null) => value === null ? "нет данных" : new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 }).format(value);
 
@@ -50,5 +52,22 @@ export function formatOpenAiAdsReport(snapshot: OpenAiAdsSnapshot): string {
 }
 
 export async function buildOpenAiAdsReport(now = new Date()): Promise<string> {
-  return formatOpenAiAdsReport(await fetchOpenAiAdsSnapshot(now));
+  const report = formatOpenAiAdsReport(await fetchOpenAiAdsSnapshot(now));
+  const config = conversionsConfiguration();
+  if (!config.enabled) return `${report}\n\nСерверный CAPI: выключен.`;
+  if (!config.configured) return `${report}\n\n⚠️ Серверный CAPI включён, но конфигурация неполна. Проверьте ключ и Pixel.`;
+  try {
+    return `${report}\n\n${formatConversionsHealth(await conversionsHealth(prisma))}`;
+  } catch { return `${report}\n\n⚠️ Состояние очереди CAPI недоступно; это не ноль событий.`; }
+}
+
+export function formatConversionsHealth(health: Awaited<ReturnType<typeof conversionsHealth>>) {
+  if (health.corrupt) return "⚠️ Очередь CAPI повреждена: отправка остановлена, требуется проверка.";
+  return [
+    "Серверный CAPI — очередь за последние 7 дней:",
+    `• Принято API: ${health.sent} · ожидают: ${health.pending} · ошибки/истекли: ${health.failed} · отменено: ${health.cancelled}`,
+    ...(health.lastAcceptedAt ? [`• Последний приём API: ${new Intl.DateTimeFormat("ru-RU", { timeZone: "Europe/Berlin", dateStyle: "short", timeStyle: "short" }).format(new Date(health.lastAcceptedAt))}`] : ["• Серверных событий, принятых API, пока нет."]),
+    ...(health.lastFailureStatus != null ? [`• Последняя ошибка HTTP: ${health.lastFailureStatus || "сеть"}`] : []),
+    "Приём API не означает рекламную атрибуцию. Pixel и CAPI используют общий ID; не складывайте их показатели.",
+  ].join("\n");
 }

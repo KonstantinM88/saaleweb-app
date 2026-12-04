@@ -39,7 +39,7 @@ export function AnalyticsConsentBanner({
   useEffect(() => {
     const timer = window.setTimeout(() => {
       try {
-        setOpen(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY) === null);
+        setOpen(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY) === null || (adsConfigured && window.localStorage.getItem(OPENAI_ADS_CONSENT_KEY) === null));
         setAnalyticsSelected(window.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY) === "granted");
         setAdsSelected(readOpenAiAdsConsent());
       } catch {
@@ -48,7 +48,7 @@ export function AnalyticsConsentBanner({
       setReady(true);
     }, 0);
     return () => window.clearTimeout(timer);
-  }, []);
+  }, [adsConfigured]);
 
   const choose = (value: AnalyticsConsent, advertising = false) => {
     try {

@@ -12,6 +12,8 @@ import {
   parseLeadAttributionFormValue,
 } from "@/features/analytics/attribution.server";
 import type { LeadConversionEvent } from "@/features/analytics/attribution";
+import { conversionConsentContext, enqueueLeadConversion } from "@/features/analytics/openaiConversions";
+import { scheduleLeadConversions } from "@/features/analytics/scheduleConversions";
 import { turnstileRemoteIp, verifyTurnstileToken } from "@/features/captcha/turnstile";
 import { contactSchema } from "./schema";
 
@@ -116,7 +118,7 @@ export async function submitContact(
         ? `${projectDetails.map(([label, value]) => `${label}: ${value}`).join("\n")}\n\nNachricht:\n${baseMessage}`
         : baseMessage;
 
-    let stored: { created: boolean; leadId?: string };
+    let stored: { created: boolean; leadId?: string; openAiEventId?: string };
     try {
       stored = await prisma.$transaction(async (tx) => {
         if (submissionId) {
@@ -141,7 +143,8 @@ export async function submitContact(
           },
           select: { id: true },
         });
-        return { created: true, leadId: lead.id };
+        const openAiEventId = await enqueueLeadConversion(tx, lead.id, conversionConsentContext(requestHeaders), attribution.conversionPage);
+        return { created: true, leadId: lead.id, openAiEventId };
       });
     } catch (error) {
       if (!submissionId || !isUniqueConstraintError(error)) throw error;
@@ -164,6 +167,7 @@ export async function submitContact(
       return { status: "success", created: false };
     }
 
+    if (stored.openAiEventId) scheduleLeadConversions();
     const safeAttribution = attributionNotificationSummary(attribution);
     const leadNotification = {
       name: parsed.data.name,
@@ -201,7 +205,7 @@ export async function submitContact(
     return {
       status: "success",
       created: true,
-      conversion: leadConversionEvent(attribution, parsed.data.source, parsed.data.locale),
+      conversion: { ...leadConversionEvent(attribution, parsed.data.source, parsed.data.locale), openAiEventId: stored.openAiEventId },
     };
   } catch (error) {
     console.error("[contact] Lead submission failed.", {

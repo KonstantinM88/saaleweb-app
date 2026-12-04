@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { sendDailySiteReportDetailed } from "@/features/notifications/telegramReports";
 import { telegramDiagnostics } from "@/features/notifications/telegram";
 import { isTransientDatabaseConnectionError } from "@/lib/databaseRetry";
+import { scheduleLeadConversions } from "@/features/analytics/scheduleConversions";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -43,6 +44,7 @@ async function handle(req: Request) {
 
   try {
     const test = new URL(req.url).searchParams.get("test") === "1";
+    if (!test) scheduleLeadConversions(); // Daily fallback; five-minute retry cron is documented separately.
     const delivery = await sendDailySiteReportDetailed({ test });
     return NextResponse.json(
       {

@@ -36,7 +36,7 @@
     "privacy": "Datenschutzerklärung",
     "adsIntro": "Sie entscheiden getrennt über Google Analytics und die optionale Messung unserer ChatGPT-Anzeigen. Unsere eigene cookielose Statistik bleibt davon unabhängig.",
     "adsTitle": "ChatGPT-Werbemessung erlauben",
-    "adsText": "Ordnet erfolgreich gesendete Anfragen unseren ChatGPT-Anzeigen zu. OpenAI erhält Mess- und Verbindungsdaten. Das Pixel verwendet Cookies und kann erkannte Kontaktangaben im Browser hashen und mit dem Ereignis übermitteln. Freiwillig, jederzeit widerrufbar.",
+    "adsText": "Ordnet erfolgreich gesendete Anfragen unseren ChatGPT-Anzeigen zu, per Browser-Pixel und serverseitiger Conversions API. OpenAI erhält Ereignis- und Werbezuordnungsdaten. Das Pixel verwendet Cookies und kann erkannte Kontaktangaben im Browser hashen und übermitteln. Unsere Servermeldung enthält keine Formulartexte oder Kontaktdaten. Freiwillig, jederzeit widerrufbar.",
     "analyticsLabel": "Google Analytics erlauben",
     "save": "Auswahl speichern"
   },

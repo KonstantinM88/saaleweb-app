@@ -18,6 +18,7 @@ import {
   logAssistantExchange,
 } from "@/features/assistant/logging";
 import { createAssistantLead } from "@/features/assistant/lead";
+import { conversionConsentContext } from "@/features/analytics/openaiConversions";
 import { leadAttributionPayloadSchema } from "@/features/analytics/attribution.server";
 import {
   deriveAssistantFunnelStage,
@@ -371,6 +372,7 @@ export async function POST(req: Request) {
         locale,
         pagePath: parsed.data.pagePath,
         attribution: parsed.data.attribution,
+        adsConsent: conversionConsentContext(req.headers),
       })
     : { created: false, leadId: prepared?.leadId };
   const handoffConfirmed = Boolean(prepared?.leadId || leadResult.leadId);

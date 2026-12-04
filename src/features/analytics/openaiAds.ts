@@ -1,6 +1,7 @@
 "use client";
 
-export const OPENAI_ADS_CONSENT_KEY = "saaleweb_openai_ads_consent_v1";
+// Re-consent after adding server measurement; never infer it from the old Pixel choice.
+export const OPENAI_ADS_CONSENT_KEY = "saaleweb_openai_ads_consent_v2";
 export const OPENAI_ADS_CONSENT_EVENT = "saaleweb:openai-ads-consent";
 export const OPENAI_ADS_PIXEL_ID = process.env.NEXT_PUBLIC_OPENAI_ADS_PIXEL_ID?.trim() ?? "";
 export const OPENAI_ADS_ENABLED = process.env.NEXT_PUBLIC_OPENAI_ADS_ENABLED === "true";
@@ -36,6 +37,11 @@ export function updateOpenAiAdsConsent(granted: boolean) {
       // Remove unsent conversions if consent is withdrawn before the SDK loads.
       if (target.oaiq?.q) target.oaiq.q = target.oaiq.q.filter((entry) => entry[0] !== "measure");
       target.oaiq?.("consent", false);
+      // Also remove cookies from a previous session when the SDK is not loaded.
+      for (const name of ["__oppref", "__obref"]) {
+        document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax`;
+        if (/(^|\.)saaleweb\.de$/.test(window.location.hostname ?? "")) document.cookie = `${name}=; Max-Age=0; Path=/; Domain=saaleweb.de; SameSite=Lax`;
+      }
       return;
     }
     if (!runtime.initialized) {
@@ -78,7 +84,9 @@ export function trackOpenAiAdsLead(conversion: object) {
   const pixel = (window as AdsWindow).oaiq;
   if (!pixel || !runtime.initialized) return;
   try {
-    pixel("measure", "lead_created", { type: "customer_action" }, { event_id: crypto.randomUUID(), opt_out: true });
+    const serverId = "openAiEventId" in conversion && typeof conversion.openAiEventId === "string" && /^sw_[a-f0-9]{64}$/.test(conversion.openAiEventId)
+      ? conversion.openAiEventId : crypto.randomUUID();
+    pixel("measure", "lead_created", { type: "customer_action" }, { event_id: serverId, opt_out: true });
     runtime.leads.add(conversion);
   } catch { /* A blocked pixel must not break successful form handling. */ }
 }

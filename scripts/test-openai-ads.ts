@@ -59,6 +59,11 @@ try {
       assert.ok(!JSON.stringify(event).includes("person@")); assert.ok(!JSON.stringify(event).includes("private"));
     });
     check("separate successful leads remain distinct", () => { ads.trackOpenAiAdsLead({}); assert.equal(measurements().length, 2); });
+    check("server and Pixel share the same deduplication ID", () => {
+      const openAiEventId = `sw_${"a".repeat(64)}`;
+      ads.trackOpenAiAdsLead({ openAiEventId });
+      assert.equal((measurements().at(-1)![3] as { event_id: string }).event_id, openAiEventId);
+    });
     check("withdrawal clears pending events before SDK load and blocks new leads", () => {
       ads.updateOpenAiAdsConsent(false); ads.trackOpenAiAdsLead({});
       assert.equal(measurements().length, 0); assert.deepEqual(commands().at(-1), ["consent", false]);

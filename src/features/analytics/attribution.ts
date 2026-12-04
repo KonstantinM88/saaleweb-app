@@ -67,6 +67,8 @@ export type AttributionNotificationSummary = {
 };
 
 export type LeadConversionEvent = {
+  /** Opaque server ID shared by Pixel and the durable CAPI outbox. */
+  openAiEventId?: string;
   formName: string;
   leadSource: string;
   leadMedium: string;
