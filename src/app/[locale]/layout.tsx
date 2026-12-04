@@ -155,6 +155,7 @@ export default async function LocaleLayout({
     privacy: consent("privacy"),
     adsTitle: consent("adsTitle"),
     adsText: consent("adsText"),
+    adsDetails: consent("adsDetails"),
     save: consent("save"),
     analyticsLabel: consent("analyticsLabel"),
   };

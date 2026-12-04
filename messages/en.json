@@ -36,6 +36,7 @@
     "privacy": "Privacy policy",
     "adsIntro": "Choose separately whether to allow Google Analytics and optional measurement of our ChatGPT ads. Our own cookie-free statistics work independently.",
     "adsTitle": "Allow ChatGPT advertising measurement",
+    "adsDetails": "Advertising measurement details",
     "adsText": "Attributes successfully submitted inquiries to our ChatGPT ads through the browser pixel and server Conversions API. OpenAI receives event and advertising-reference data. The pixel uses cookies and may detect, hash and transmit contact details from your browser. Our server event excludes form text and contact details. Optional and revocable at any time.",
     "analyticsLabel": "Allow Google Analytics",
     "save": "Save choices"

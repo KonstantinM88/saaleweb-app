@@ -18,6 +18,7 @@ export type AnalyticsConsentLabels = {
   privacy: string;
   adsTitle?: string;
   adsText?: string;
+  adsDetails?: string;
   save?: string;
   analyticsLabel?: string;
 };
@@ -98,10 +99,21 @@ export function AnalyticsConsentBanner({
           <input type="checkbox" checked={analyticsSelected} onChange={(event) => setAnalyticsSelected(event.target.checked)} className="mt-0.5 size-5 shrink-0 accent-violet-500" />
           <span>{labels.analyticsLabel}</span>
         </label>
-        <label className="flex items-start gap-3 text-sm text-white">
-          <input type="checkbox" checked={adsSelected} onChange={(event) => setAdsSelected(event.target.checked)} className="mt-0.5 size-5 shrink-0 accent-violet-500" />
-          <span><span className="block font-bold">{labels.adsTitle}</span><span className="mt-1 block text-xs leading-relaxed text-slate-300">{labels.adsText}</span></span>
-        </label>
+        <div>
+          <label className="flex items-start gap-3 text-sm text-white">
+            <input type="checkbox" checked={adsSelected} onChange={(event) => setAdsSelected(event.target.checked)} className="mt-0.5 size-5 shrink-0 accent-violet-500" />
+            <span className="font-bold">{labels.adsTitle}</span>
+          </label>
+          <details className="group ml-8 mt-1">
+            <summary className="flex min-h-9 w-fit cursor-pointer list-none items-center gap-2 rounded-md text-xs font-semibold text-slate-300 underline decoration-white/30 underline-offset-4 transition hover:text-white focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-400 [&::-webkit-details-marker]:hidden">
+              {labels.adsDetails}
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="size-3.5 shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </summary>
+            <p className="mt-1 text-xs leading-relaxed text-slate-300">{labels.adsText}</p>
+          </details>
+        </div>
       </div>}
       <div className="mt-3 flex flex-wrap items-center gap-2 sm:mt-4 sm:gap-2.5">
         <button
