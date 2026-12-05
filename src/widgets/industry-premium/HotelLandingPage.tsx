@@ -1,3 +1,4 @@
+import { IndustryGuideLinks } from "@/widgets/industries-page/IndustryGuide";
 import { Fragment } from "react";
 import Image from "next/image";
 import {
@@ -253,7 +254,7 @@ export function HotelLandingPage({ content, locale, path, parent, homeLabel, loc
         </section>
 
         {/* ── SIGNATURE: COMMISSION CALCULATOR ─────────────────── */}
-        <section className="hotel-night relative overflow-hidden py-16 md:py-24">
+        <section id="industry-demo" className="scroll-mt-24 hotel-night relative overflow-hidden py-16 md:py-24">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_-10%,rgba(217,164,65,0.20),transparent_38%),radial-gradient(circle_at_0%_100%,rgba(139,92,246,0.22),transparent_36%)]"
@@ -719,6 +720,7 @@ export function HotelLandingPage({ content, locale, path, parent, homeLabel, loc
             </Reveal>
           </Container>
         </section>
+        <IndustryGuideLinks locale={locale} current="hotel" />
       </main>
       <Footer />
     </LocaleSlugsProvider>

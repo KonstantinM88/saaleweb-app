@@ -17,6 +17,7 @@ import { hotelRu } from "./content/hotel.ru";
 import { restaurantDe } from "./content/restaurant.de";
 import { restaurantEn } from "./content/restaurant.en";
 import { restaurantRu } from "./content/restaurant.ru";
+import { b2bByLocale, b2bSlugs, type B2BContent } from "./content/b2b";
 
 /**
  * Canonical industry slugs (the German slug, matching INDUSTRY_SLUGS in
@@ -32,9 +33,14 @@ type PremiumEntry =
   | { kind: "hotel"; byLocale: Record<PremiumLocale, HotelLandingContent> }
   | { kind: "restaurant"; byLocale: Record<PremiumLocale, RestaurantLandingContent> }
   | { kind: "construction"; byLocale: Record<PremiumLocale, ConstructionLandingContent> }
-  | { kind: "beauty"; byLocale: Record<PremiumLocale, BeautyLandingContent> };
+  | { kind: "beauty"; byLocale: Record<PremiumLocale, BeautyLandingContent> }
+  | { kind: "b2b"; byLocale: Record<PremiumLocale, B2BContent> };
 
 const premiumIndustries: Record<string, PremiumEntry> = {
+  [b2bSlugs.de]: {
+    kind: "b2b",
+    byLocale: b2bByLocale,
+  },
   "hotel-website": {
     kind: "hotel",
     byLocale: { de: hotelDe, en: hotelEn, ru: hotelRu },
@@ -57,7 +63,8 @@ export type PremiumIndustry =
   | { kind: "hotel"; content: HotelLandingContent }
   | { kind: "restaurant"; content: RestaurantLandingContent }
   | { kind: "construction"; content: ConstructionLandingContent }
-  | { kind: "beauty"; content: BeautyLandingContent };
+  | { kind: "beauty"; content: BeautyLandingContent }
+  | { kind: "b2b"; content: B2BContent };
 
 export const premiumIndustrySlugs = Object.keys(premiumIndustries);
 
@@ -80,6 +87,8 @@ export function getPremiumIndustry(canonicalSlug: string, locale: string): Premi
       return { kind: "construction", content: entry.byLocale[locale] };
     case "beauty":
       return { kind: "beauty", content: entry.byLocale[locale] };
+    case "b2b":
+      return { kind: "b2b", content: entry.byLocale[locale] };
     default: {
       const exhaustiveEntry: never = entry;
       return exhaustiveEntry;

@@ -22,6 +22,14 @@ Die Website ist auf Deutsch, Englisch und Russisch verfügbar. Diese Sprachversi
 
 Die Technologie folgt dem Projektziel. SaaleWeb arbeitet je nach Anforderungen unter anderem mit WordPress, React und Next.js. Eine Plattformwahl ist keine pauschale Qualitätsgarantie.
 
+Die [Branchenübersicht](https://saaleweb.de/branchen) verknüpft fünf ausprobierbare Beispiele mit ihren Fachseiten. Dazu gehören die digitale Speisekarte, ein Rechner für Hotelprovisionen, eine Terminbuchungsdemo, eine strukturierte Bauanfrage und ein B2B-Anfragebriefing. Die Startseite bietet ebenfalls einen direkten Einstieg in die Beispiele.
+
+### B2B-Websites für Bau, Industrie, Handel und Geschäftskundendienstleistungen
+
+Zwölf beispielhafte Vertriebswege zeigen, welche Angaben Geschäftskunden vor der Kontaktaufnahme brauchen. Bauunternehmen können ihre Gewerke und Referenzen für Bauträger und Generalunternehmer aufbereiten. Marken können Fachhändler und Distributoren über Absatzgebiete, Sortiment und Händleranfragen ansprechen. Weitere Beispiele behandeln unter anderem Logistik, Gebäudeservice und Personalvermittlung.
+
+SaaleWeb konzipiert und modernisiert B2B-Websites für Einkauf, technische Entscheider und Vertriebspartner. Öffentliche Produkt- und Leistungsseiten können Anwendungen, nachprüfbare Spezifikationen, Datenblätter und Referenzen abbilden. Angebotsanfragen lassen sich mit Produkt, Menge, Einsatz und Termin erfassen. Katalogmigration, CRM-, ERP- oder PIM-Anbindung, Kundenportale und B2B-Shops werden nach Prüfung der Datenquellen, Schnittstellen und Zugriffsrollen separat geplant und kalkuliert. [B2B-Websites](https://saaleweb.de/branchen/b2b-website)
+
 ## Preise und Projektablauf
 
 Öffentliche Einstiegspreise: kompakter WordPress-Onepager ab 600 €, individuelle React/Next.js-Landingpage ab 990 € und mehrseitige Business-Website ab 1.990 €, jeweils zuzüglich 19 % Mehrwertsteuer. Online-Buchung, Shop, Mehrsprachigkeit, Integrationen, laufende SEO-Arbeit und Betreuung hängen vom vereinbarten Umfang ab. Nach einem kostenlosen Erstgespräch wird ein konkretes Angebot erstellt; der Einstiegspreis ist kein Festpreis für jede denkbare Umsetzung. [Aktuelle Preise und Paketgrenzen](https://saaleweb.de/preise)

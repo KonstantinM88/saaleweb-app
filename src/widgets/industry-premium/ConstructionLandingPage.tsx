@@ -1,3 +1,4 @@
+import { IndustryGuideLinks } from "@/widgets/industries-page/IndustryGuide";
 import { Fragment } from "react";
 import Image from "next/image";
 import {
@@ -250,7 +251,7 @@ export function ConstructionLandingPage({
         </section>
 
         {/* ── SIGNATURE: INQUIRY QUALITY (blueprint sheet) ─────── */}
-        <section className="bau-blueprint bau-grid-bg relative overflow-hidden py-16 md:py-24">
+        <section id="industry-demo" className="scroll-mt-24 bau-blueprint bau-grid-bg relative overflow-hidden py-16 md:py-24">
           <Container className="relative min-w-0">
             <div className="min-w-0 max-w-3xl">
               <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#2D6CA3]">
@@ -772,6 +773,7 @@ export function ConstructionLandingPage({
             </Reveal>
           </Container>
         </section>
+        <IndustryGuideLinks locale={locale} current="construction" />
       </main>
       <Footer />
     </LocaleSlugsProvider>

@@ -1,4 +1,5 @@
 import { getRetainedServiceLink } from "./retainedLinks";
+import { b2bByLocale, b2bSlugs } from "@/widgets/industry-premium/content/b2b";
 
 export type Phase4Link = {
   label: string;
@@ -4348,6 +4349,7 @@ export const seoIndustryPages: Record<string, Phase4Landing> = {
 };
 
 const INDUSTRY_SLUGS: Record<string, Phase4SlugMap> = {
+  [b2bSlugs.de]: b2bSlugs,
   "restaurant-website": {
     de: "restaurant-website",
     en: "restaurant-website",
@@ -5796,7 +5798,8 @@ export function getPhase4ServiceLinks(locale: string): Phase4Link[] {
 
 export function getPhase4IndustryLinks(locale: string): Phase4Link[] {
   const l = isPhase4Locale(locale) ? locale : "de";
-  return Object.keys(INDUSTRY_SLUGS)
+  const b2b = b2bByLocale[l];
+  const links = Object.keys(INDUSTRY_SLUGS)
     .map((canonical) => localizedIndustryPage(canonical, l))
     .filter((page): page is Phase4Landing => Boolean(page))
     .map((page) => ({
@@ -5804,6 +5807,7 @@ export function getPhase4IndustryLinks(locale: string): Phase4Link[] {
       href: industryHref(l, page.slug),
       description: page.metaDescription,
     }));
+  return [{ label: b2b.navLabel, href: industryHref(l, b2bSlugs[l]), description: b2b.overview.solution }, ...links];
 }
 
 export function getPhase4LocationLinks(locale: string): Phase4Link[] {

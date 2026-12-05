@@ -524,7 +524,6 @@ const nextConfig = {
     // This Tailwind marketing site is dominated by first-time mobile visits.
     // Inline critical CSS removes two render-blocking stylesheet round trips.
     inlineCss: true,
-    optimizePackageImports: ["lucide-react"],
     // DB-backed static pages do not benefit from aggressive build concurrency.
     // Two workers with one page each keep deploy-time PostgreSQL usage bounded.
     cpus: 2,

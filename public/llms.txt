@@ -26,7 +26,8 @@ Diese Datei ist ein kurzer Wegweiser zu öffentlichen SaaleWeb-Seiten. [Ausführ
 
 ## Branchen, Region und Sprachversionen
 
-- [Branchen](https://saaleweb.de/branchen): Lösungen für Gastronomie, Hotellerie, Beauty, Bau, Handwerk und Dienstleister.
+- [Branchen](https://saaleweb.de/branchen): Branchenlösungen mit fünf interaktiven Beispielen für Speisekarte, Hotelprovision, Terminbuchung, Bauanfrage und B2B-Einkauf.
+- [B2B-Websites](https://saaleweb.de/branchen/b2b-website): Vertriebswege für Bau, Industrie, Handel und Services. Beispiele für Ausschreibungen, Händleranfragen und technische Angebotsanfragen.
 - [Standorte](https://saaleweb.de/standorte): Halle als Sitz und weitere Servicegebiete; keine zusätzlichen Büros werden behauptet.
 - [English](https://saaleweb.de/en): Englische Website und ihre eigenen Seiten-URLs.
 - [Русский](https://saaleweb.de/ru): Russische Website und ihre eigenen Seiten-URLs.

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   Bot,
   Database,
+  Factory,
   Globe2,
   MailCheck,
   Search,
@@ -22,6 +23,8 @@ import {
   getPhase4ServiceLinks,
 } from "@/widgets/seo-landing/phase4Content";
 import { resolveIndustrySlug } from "@/widgets/seo-landing/industryMerges";
+import { b2bByLocale, b2bSlugs } from "@/widgets/industry-premium/content/b2b";
+import { IndustryGuide } from "@/widgets/industries-page/IndustryGuide";
 
 /**
  * One compact "what we do, for whom" block. It replaces the former Services
@@ -52,6 +55,8 @@ export async function OfferOverview() {
   const ts = await getTranslations({ locale, namespace: "Services" });
   const ti = await getTranslations({ locale, namespace: "Industries" });
   const contactHref = getContactHref(locale);
+  const b2b = b2bByLocale[locale];
+  const b2bHref = getLocalizedHref(locale, "industries") + "/" + b2bSlugs[locale];
 
   const services = (ts.raw("solutions") as Solution[]).map((item, i) => ({
     ...item,
@@ -69,7 +74,7 @@ export async function OfferOverview() {
   const directLinks = [
     ...getPhase4ServiceLinks(locale).slice(0, 6),
     ...getPhase4LocationLinks(locale).slice(0, 2),
-    ...getPhase4IndustryLinks(locale),
+    ...getPhase4IndustryLinks(locale).filter((link) => link.href !== b2bHref),
   ];
 
   return (
@@ -137,7 +142,7 @@ export async function OfferOverview() {
           </Reveal>
 
           {/* Industries */}
-          <Reveal delay={90} className="rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_70px_-50px_rgba(15,23,42,0.45)] md:p-7">
+          <div className="rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_70px_-50px_rgba(15,23,42,0.45)] md:p-7">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-4">
               <h3 className="text-lg font-extrabold tracking-tight text-dark">{t("industriesTitle")}</h3>
               <Link
@@ -148,6 +153,7 @@ export async function OfferOverview() {
                 {t("allIndustries")} <ArrowRight size={14} aria-hidden />
               </Link>
             </div>
+            <IndustryGuide locale={locale} compact />
             <ul className="grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-2">
               {industries.map((item) => (
                 <li key={item.slug}>
@@ -167,7 +173,15 @@ export async function OfferOverview() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+            <a href={b2bHref} className="group mt-3 flex items-center gap-3 rounded-2xl border border-violet-200 bg-violet-50 px-3.5 py-3.5 transition hover:border-violet-500 focus-visible:outline-2 focus-visible:outline-violet-500">
+              <Factory size={21} className="shrink-0 text-violet-700" aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block text-sm font-bold text-dark">{b2b.navLabel}</span>
+                <span className="mt-1 block text-xs leading-snug text-muted">{b2b.overview.benefits.join(" · ")}</span>
+              </span>
+              <ArrowRight size={17} className="shrink-0 text-violet-700" aria-hidden />
+            </a>
+          </div>
         </div>
 
         {/* Direct entry points keep every homepage link to the Phase 4 landing pages. */}

@@ -1,8 +1,9 @@
+import { createElement } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { hasLocale } from "next-intl";
-import { ArrowRight, Check, Layers3, MapPin, Search, Sparkles } from "lucide-react";
+import { ArrowRight, BedDouble, Check, Factory, HardHat, MapPin, PanelsTopLeft, Scissors, Search, Sparkles, UtensilsCrossed, Wrench } from "lucide-react";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { Navbar } from "@/widgets/navbar/Navbar";
@@ -11,7 +12,8 @@ import { Container } from "@/shared/ui/Container";
 import { Breadcrumbs } from "@/shared/ui/Breadcrumbs";
 import { Reveal } from "@/shared/ui/Reveal";
 import { Magnetic } from "@/shared/ui/Magnetic";
-import { TrustMetrics } from "@/shared/ui/TrustMetrics";
+import { IndustryGuide } from "@/widgets/industries-page/IndustryGuide";
+import { industryHref, type IndustryKey } from "@/widgets/industries-page/industryGuideContent";
 import { BrandText } from "@/shared/ui/BrandText";
 import { JsonLd } from "@/shared/seo/JsonLd";
 import { breadcrumbSchema, collectionPageSchema, faqPageSchema, itemListSchema } from "@/shared/seo/schema";
@@ -20,32 +22,34 @@ import { getContactHref } from "@/shared/lib/contactHref";
 import { getAuditHref, getHomeHref, getLocalizedSlugHref } from "@/shared/lib/localizedPath";
 import { Phase4LinkCluster } from "@/widgets/seo-landing/Phase4LinkCluster";
 import { getRetainedIndustryLinks, retainedIndustryHubCopy } from "@/widgets/seo-landing/retainedLinks";
+import { b2bByLocale } from "@/widgets/industry-premium/content/b2b";
 
 export const revalidate = 300;
 
 type Params = { locale: string };
-type IndustryKey =
-  | "restaurant"
-  | "hotel"
-  | "beauty"
-  | "construction"
-  | "craftsmen"
-  | "glazier"
-  | "serviceProvider";
+const projectCovers = {
+  neueLiebe: "neue-liebe-nebra", wald: "waldschlosschen", salon: "permanent-halle",
+  sorgfalt: "sorgfaltbau-mix", glaserei: "glaserei-schubert",
+} as const;
 
-const industrySlugs: Record<IndustryKey, Record<AppLocale, string>> = {
-  restaurant: { de: "restaurant-website", en: "restaurant-website", ru: "sayt-dlya-restorana" },
-  hotel: { de: "hotel-website", en: "hotel-website", ru: "sayt-dlya-otelya" },
-  beauty: { de: "beauty-studio-website", en: "beauty-studio-website", ru: "sayt-dlya-salona-krasoty" },
-  construction: {
-    de: "bauunternehmen-website",
-    en: "construction-company-website",
-    ru: "sayt-dlya-stroitelnoy-kompanii",
-  },
-  craftsmen: { de: "handwerker-website", en: "craftsmen-website", ru: "sayt-dlya-masterov" },
-  glazier: { de: "glaserei-website", en: "glazier-website", ru: "sayt-dlya-stekolnoy-masterskoy" },
-  serviceProvider: { de: "dienstleister-website", en: "service-provider-website", ru: "sayt-dlya-sfery-uslug" },
-};
+function ProjectCover({ project }: { project: keyof typeof projectCovers }) {
+  const asset = `/images/cases/previews/${projectCovers[project]}`;
+  return (
+    <div className="mb-4 aspect-[3/2] overflow-hidden rounded-xl bg-surface">
+      {/* Pre-sized WebP files are served directly and selected by the browser. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${asset}-400.webp`}
+        srcSet={`${asset}-400.webp 400w, ${asset}-800.webp 800w`}
+        sizes="(min-width: 1280px) 185px, (min-width: 768px) 42vw, 85vw"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className="block h-full w-full object-contain"
+      />
+    </div>
+  );
+}
 
 const projectSlugs = {
   neueLiebe: { de: "neue-liebe-nebra", en: "neue-liebe-nebra", ru: "neue-liebe-nebra" },
@@ -67,9 +71,13 @@ const projectSlugs = {
   glaserei: { de: "glaserei-schubert", en: "glaserei-schubert", ru: "glaserei-schubert" },
 } satisfies Record<string, Record<AppLocale, string>>;
 
+const industryIcons = {
+  b2b: Factory, restaurant: UtensilsCrossed, hotel: BedDouble, beauty: Scissors,
+  construction: HardHat, craftsmen: Wrench, glazier: PanelsTopLeft, serviceProvider: MapPin,
+} as const;
+
 type IndustryCard = {
   key: IndustryKey;
-  icon: string;
   name: string;
   problem: string;
   solution: string;
@@ -85,7 +93,6 @@ type OverviewCopy = {
   lead: string[];
   primaryCta: string;
   secondaryCta: string;
-  trust: { value: string; label: string }[];
   cards: IndustryCard[];
   whyTitle: string;
   whyText: string;
@@ -102,27 +109,19 @@ type OverviewCopy = {
 
 const overviewCopy: Record<AppLocale, OverviewCopy> = {
   de: {
-    metaTitle: "Websites für Branchen | Digitale Lösungen für Restaurants, Hotels, Handwerk & mehr",
-    metaDescription:
-      "SaaleWeb entwickelt branchenspezifische Websites, SEO-Strukturen und digitale Systeme für Restaurants, Hotels, Beauty Studios, Bauunternehmen, Handwerker und lokale Dienstleister.",
+    metaTitle: "Webdesign nach Branche für Buchungen und B2B-Anfragen | SaaleWeb",
+    metaDescription: "Webdesign für Gastronomie, Hotels, Beauty, Handwerk und B2B. Testen Sie fünf Beispiele für digitale Speisekarten, Buchungen und qualifizierte Anfragen.",
     eyebrow: "Branchen",
-    title: "Websites, die zu Ihrer Branche passen.",
+    title: "Was soll Ihr nächster Kunde auf Ihrer Website tun?",
     lead: [
-      "Jede Branche hat andere Kunden, andere Entscheidungen und andere digitale Anforderungen.",
-      "Ein Restaurant braucht andere Inhalte als ein Bauunternehmen. Ein Hotel benötigt andere Funktionen als ein Beauty Studio. Deshalb entwickelt SaaleWeb keine Standard-Websites, sondern digitale Lösungen, die zu Ihrem Geschäftsmodell passen.",
+      "Ein Gericht entdecken, einen Termin buchen oder ein Bauprojekt anfragen. Wir gestalten den Weg vom ersten Besuch bis zu den Angaben, mit denen Ihr Team arbeiten kann.",
+      "Probieren Sie aus, wie sich dieser Weg für Ihre Kunden anfühlt.",
     ],
     primaryCta: "Kostenloses Erstgespräch",
     secondaryCta: "Website analysieren lassen",
-    trust: [
-      { value: "7", label: "Branchenlösungen" },
-      { value: "Local", label: "SEO & Region" },
-      { value: "AI", label: "Ready Content" },
-      { value: "DE+", label: "Mehrsprachig" },
-    ],
     cards: [
       {
         key: "restaurant",
-        icon: "🍽️",
         name: "Restaurants",
         problem: "Gäste suchen Speisekarte, Öffnungszeiten, Fotos und Reservierung direkt am Smartphone.",
         solution: "Wir verbinden Atmosphäre, Menü, Reservierung und Local SEO zu einem klaren digitalen Weg.",
@@ -131,7 +130,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "hotel",
-        icon: "🏨",
         name: "Hotels",
         problem: "Portale dominieren oft den Kontakt, während Direktbuchungen und eigene Angebote zu wenig sichtbar sind.",
         solution: "Zimmer, Angebote, Umgebung und Buchungswege werden vertrauenswürdig und mobil klar präsentiert.",
@@ -140,7 +138,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "beauty",
-        icon: "✨",
         name: "Beauty Studios",
         problem: "Kunden entscheiden nach Bildern, Vertrauen, Leistungen, Preisen und einfacher Terminbuchung.",
         solution: "Leistungen, Galerie, FAQ und Online-Terminlogik werden zu einer hochwertigen Studio-Präsenz.",
@@ -149,7 +146,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "construction",
-        icon: "🏗️",
         name: "Bauunternehmen",
         problem: "Hohe Investitionen brauchen Referenzen, klare Leistungsstruktur und einen seriösen Anfrageweg.",
         solution: "Wir zeigen Leistungen, Projekte, Einzugsgebiet und Vertrauen so, dass bessere Anfragen entstehen.",
@@ -158,7 +154,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "craftsmen",
-        icon: "🛠️",
         name: "Handwerker",
         problem: "Viele Betriebe wirken online älter als ihre tatsächliche Qualität und werden lokal zu wenig gefunden.",
         solution: "Leistungen, Servicegebiete, Referenzen und Kontaktwege werden klar und regional sichtbar.",
@@ -167,7 +162,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "glazier",
-        icon: "🪟",
         name: "Glasereien",
         problem: "Spezielle Leistungen, Notdienste, Referenzen und regionale Fachkompetenz sind oft nicht klar getrennt.",
         solution: "Wir strukturieren Glaserei-Leistungen, Referenzen und Anfragewege für Kunden und Suchsysteme.",
@@ -176,7 +170,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "serviceProvider",
-        icon: "📍",
         name: "Lokale Dienstleister",
         problem: "Unklare Positionierung und schwache lokale Signale kosten Vertrauen und qualifizierte Anfragen.",
         solution: "Wir schaffen eine klare digitale Positionierung mit Leistungsseiten, Local SEO und Anfragefokus.",
@@ -211,6 +204,10 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
     faqTitle: "Häufige Fragen zu Branchen-Websites",
     faq: [
       {
+        q: "Welche Inhalte brauchen Google und KI-Suchdienste für mein Angebot?",
+        a: "Beantworten Sie die Fragen, die vor einer Anfrage entstehen. Ein Gast braucht die aktuelle Speisekarte und Öffnungszeiten, ein Bauherr vergleichbare Projekte und das Einsatzgebiet, der Einkauf Spezifikationen und Lieferbedingungen. Wir machen diese Angaben auf verlinkten, öffentlich lesbaren Seiten zugänglich und prüfen die Auffindbarkeit nach dem Start.",
+      },
+      {
         q: "Warum sollte eine Website branchenspezifisch aufgebaut sein?",
         a: "Weil Kunden je nach Branche andere Fragen stellen. Eine Restaurant-Website braucht andere Inhalte, Funktionen und Vertrauenssignale als eine Website für Bauunternehmen oder Dienstleister.",
       },
@@ -237,27 +234,19 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
     ],
   },
   en: {
-    metaTitle: "Industry websites | Digital solutions for restaurants, hotels, trades and service providers",
-    metaDescription:
-      "SaaleWeb builds industry-specific websites, SEO structures and digital systems for restaurants, hotels, beauty studios, construction companies, craftsmen, glaziers and local service providers.",
+    metaTitle: "Industry web design for bookings and B2B enquiries | SaaleWeb",
+    metaDescription: "Explore industry websites for restaurants, hotels, beauty, construction and B2B. Try five practical examples of menus, bookings and project enquiries.",
     eyebrow: "Industries",
-    title: "Websites built around your industry.",
+    title: "What should your next customer do on your website?",
     lead: [
-      "Every industry has different customers, decisions and digital requirements.",
-      "A restaurant needs different content than a construction company. A hotel needs different functions than a beauty studio. SaaleWeb therefore builds digital systems that fit the business model instead of generic websites.",
+      "Choose a dish, book an appointment or request a project estimate. We design the journey from a first visit to the details your team needs to act.",
+      "Try an example from your customer’s point of view.",
     ],
     primaryCta: "Free first consultation",
     secondaryCta: "Request website audit",
-    trust: [
-      { value: "7", label: "Industry solutions" },
-      { value: "Local", label: "SEO & region" },
-      { value: "AI", label: "Ready content" },
-      { value: "EN+", label: "Multilingual" },
-    ],
     cards: [
       {
         key: "restaurant",
-        icon: "🍽️",
         name: "Restaurants",
         problem: "Guests check menu, opening hours, photos and reservations on their phones.",
         solution: "We connect atmosphere, menu, reservations and Local SEO into one clear digital path.",
@@ -266,7 +255,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "hotel",
-        icon: "🏨",
         name: "Hotels",
         problem: "Booking portals often own the contact while direct bookings and own offers stay too hidden.",
         solution: "Rooms, offers, surroundings and booking paths are presented clearly and credibly on mobile.",
@@ -275,7 +263,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "beauty",
-        icon: "✨",
         name: "Beauty studios",
         problem: "Clients decide based on images, trust, services, pricing and easy appointment booking.",
         solution: "Services, gallery, FAQ and booking logic become a premium studio presence.",
@@ -284,7 +271,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "construction",
-        icon: "🏗️",
         name: "Construction companies",
         problem: "High-value projects need references, clear service structure and a serious inquiry path.",
         solution: "We show services, projects, service area and trust so better inquiries become easier.",
@@ -293,7 +279,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "craftsmen",
-        icon: "🛠️",
         name: "Craftsmen",
         problem: "Many businesses look older online than their real quality and are not found locally enough.",
         solution: "Services, service areas, references and contact paths become clear and regionally visible.",
@@ -302,7 +287,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "glazier",
-        icon: "🪟",
         name: "Glaziers",
         problem: "Specialist services, emergency work, references and local expertise are often not separated clearly.",
         solution: "We structure glazier services, references and inquiry paths for customers and search systems.",
@@ -311,7 +295,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "serviceProvider",
-        icon: "📍",
         name: "Local service providers",
         problem: "Unclear positioning and weak local signals reduce trust and qualified inquiries.",
         solution: "We create clear digital positioning with service pages, Local SEO and inquiry focus.",
@@ -346,6 +329,10 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
     faqTitle: "Frequently asked questions about industry websites",
     faq: [
       {
+        q: "What information helps search engines and AI search understand my offer?",
+        a: "Publish answers to the questions buyers ask before they get in touch. Guests look for menus and opening hours, developers look for comparable work and service areas, and procurement teams need specifications and delivery terms. We put these details on linked public pages and review search visibility after launch.",
+      },
+      {
         q: "Why should a website be built around an industry?",
         a: "Because customers ask different questions in every industry. A restaurant website needs different content, functions and trust signals than a construction or service provider website.",
       },
@@ -372,27 +359,19 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
     ],
   },
   ru: {
-    metaTitle: "Сайты для отраслей | Digital-решения для ресторанов, отелей, мастеров и услуг",
-    metaDescription:
-      "SaaleWeb разрабатывает отраслевые сайты, SEO-структуры и digital-системы для ресторанов, отелей, салонов красоты, строительных компаний, мастеров, стекольных мастерских и локальных услуг.",
+    metaTitle: "Сайты для отраслей, онлайн-записи и B2B-заявок | SaaleWeb",
+    metaDescription: "Сайты для ресторанов, отелей, салонов, строительства и B2B. Попробуйте пять примеров меню, бронирования и подготовки заявки.",
     eyebrow: "Отрасли",
-    title: "Сайты, которые подходят вашей отрасли.",
+    title: "Что ваш следующий клиент захочет сделать на сайте?",
     lead: [
-      "У каждой отрасли свои клиенты, свои решения и свои digital-требования.",
-      "Ресторану нужны другие материалы, чем строительной компании. Отелю нужны другие функции, чем салону красоты. Поэтому SaaleWeb создаёт не шаблонные сайты, а digital-решения под бизнес-модель.",
+      "Выбрать блюдо, записаться к мастеру или запросить смету. Мы проектируем путь от первого визита до заявки, с которой ваша команда может начать работу.",
+      "Попробуйте пройти этот путь от лица своего клиента.",
     ],
     primaryCta: "Бесплатная консультация",
     secondaryCta: "Проверить сайт",
-    trust: [
-      { value: "7", label: "Отраслевых решений" },
-      { value: "Local", label: "SEO и регион" },
-      { value: "AI", label: "Ready content" },
-      { value: "RU+", label: "Многоязычно" },
-    ],
     cards: [
       {
         key: "restaurant",
-        icon: "🍽️",
         name: "Рестораны",
         problem: "Гости смотрят меню, часы работы, фото и бронирование прямо со смартфона.",
         solution: "Мы соединяем атмосферу, меню, бронирование и Local SEO в понятный digital-путь.",
@@ -401,7 +380,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "hotel",
-        icon: "🏨",
         name: "Отели",
         problem: "Порталы часто забирают контакт, а прямые брони и собственные предложения остаются незаметными.",
         solution: "Номера, предложения, окружение и путь бронирования подаются понятно и убедительно.",
@@ -410,7 +388,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "beauty",
-        icon: "✨",
         name: "Салоны красоты",
         problem: "Клиенты выбирают по фото, доверию, услугам, ценам и удобной онлайн-записи.",
         solution: "Услуги, галерея, FAQ и запись становятся премиальной digital-презентацией салона.",
@@ -419,7 +396,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "construction",
-        icon: "🏗️",
         name: "Строительные компании",
         problem: "Дорогие проекты требуют референсов, понятной структуры услуг и серьёзного пути заявки.",
         solution: "Мы показываем услуги, проекты, регион работы и доверие так, чтобы заявки были качественнее.",
@@ -428,7 +404,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "craftsmen",
-        icon: "🛠️",
         name: "Мастера",
         problem: "Многие компании выглядят онлайн слабее, чем их реальное качество, и мало видны локально.",
         solution: "Услуги, зона работы, референсы и контакт становятся понятными и регионально заметными.",
@@ -437,7 +412,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "glazier",
-        icon: "🪟",
         name: "Стекольные мастерские",
         problem: "Специальные услуги, срочные работы, референсы и локальная экспертность часто смешаны.",
         solution: "Мы структурируем услуги, референсы и путь заявки для клиентов и поисковых систем.",
@@ -446,7 +420,6 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
       },
       {
         key: "serviceProvider",
-        icon: "📍",
         name: "Локальные услуги",
         problem: "Размытое позиционирование и слабые локальные сигналы снижают доверие и качество заявок.",
         solution: "Мы создаём понятное позиционирование с услугами, Local SEO и фокусом на заявки.",
@@ -480,6 +453,10 @@ const overviewCopy: Record<AppLocale, OverviewCopy> = {
     auditCta: "Запросить бесплатный анализ сайта",
     faqTitle: "Частые вопросы об отраслевых сайтах",
     faq: [
+      {
+        q: "Что помогает поисковикам и ИИ-поиску понять предложение компании?",
+        a: "Опубликуйте ответы на вопросы, которые возникают до обращения. Гостю нужны меню и часы работы, застройщику — похожие объекты и регион выезда, закупщику — характеристики и условия поставки. Мы размещаем эти сведения на связанных страницах и после запуска проверяем их видимость в поиске.",
+      },
       {
         q: "Почему сайт должен учитывать отрасль?",
         a: "Потому что клиенты в разных сферах задают разные вопросы. Сайт ресторана требует других материалов, функций и сигналов доверия, чем сайт строительной компании или сферы услуг.",
@@ -518,10 +495,6 @@ function getOverview(locale: string): OverviewCopy {
   return overviewCopy[locale as AppLocale] ?? overviewCopy.de;
 }
 
-function industryHref(locale: AppLocale, key: IndustryKey): string {
-  return getLocalizedSlugHref(locale, "industries", industrySlugs[key][locale]);
-}
-
 function projectHref(locale: AppLocale, key: keyof typeof projectSlugs): string {
   return getLocalizedSlugHref(locale, "projects", projectSlugs[key][locale]);
 }
@@ -550,6 +523,11 @@ export default async function IndustriesIndexPage({ params }: { params: Promise<
 
   const appLocale = locale as AppLocale;
   const copy = getOverview(appLocale);
+  const b2b = b2bByLocale[appLocale];
+  const cards: IndustryCard[] = [
+    { key: "b2b", name: b2b.navLabel, ...b2b.overview },
+    ...copy.cards,
+  ];
   const tp = await getTranslations({ locale, namespace: "Pages" });
   const homePath = getHomeHref(appLocale);
   const industriesPath = getPathname({ locale: appLocale, href: "/branchen" });
@@ -569,7 +547,7 @@ export default async function IndustriesIndexPage({ params }: { params: Promise<
             locale: appLocale,
           }),
           itemListSchema(
-            copy.cards.map((card) => ({
+            cards.map((card) => ({
               name: card.name,
               description: card.solution,
               path: industryHref(appLocale, card.key),
@@ -625,43 +603,7 @@ export default async function IndustriesIndexPage({ params }: { params: Promise<
                 </div>
               </div>
 
-              <Reveal direction="zoom" delay={80}>
-                <div className="relative overflow-hidden rounded-[30px] border border-white bg-white/86 p-5 shadow-[0_34px_100px_-62px_rgba(139,92,246,0.75)] backdrop-blur-sm md:p-6">
-                  <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_15%_0%,rgba(255,79,163,0.14),transparent_34%),radial-gradient(circle_at_100%_100%,rgba(139,92,246,0.16),transparent_36%)]" />
-                  <div className="relative grid gap-4">
-                    <div className="rounded-[24px] border border-line bg-white p-5 shadow-xs">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-brand text-white">
-                          <Layers3 size={23} aria-hidden />
-                        </span>
-                        <div>
-                          <p className="text-[13px] font-bold uppercase tracking-[0.18em] text-brand-purple">
-                            SEO / GEO / AIO
-                          </p>
-                          <p className="mt-1 text-[18px] font-extrabold text-dark">{copy.optimizeTitle}</p>
-                        </div>
-                      </div>
-                      <div className="mt-5 grid gap-2.5">
-                        {[copy.whyTitle, copy.auditTitle, copy.faqTitle].map((label, index) => (
-                          <div key={label}>
-                            <div className="mb-1 flex justify-between text-xs font-bold text-muted">
-                              <span>{label}</span>
-                              <span>{index === 0 ? "UX" : index === 1 ? "SEO" : "FAQ"}</span>
-                            </div>
-                            <div className="h-2 rounded-full bg-surface">
-                              <div
-                                className="h-full rounded-full bg-brand"
-                                style={{ width: `${index === 0 ? 86 : index === 1 ? 82 : 78}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                    <TrustMetrics items={copy.trust} />
-                  </div>
-                </div>
-              </Reveal>
+              <IndustryGuide locale={appLocale} />
             </div>
           </Container>
         </section>
@@ -678,15 +620,15 @@ export default async function IndustriesIndexPage({ params }: { params: Promise<
               </p>
             </Reveal>
             <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {copy.cards.map((card, index) => (
+              {cards.map((card, index) => (
                 <Reveal key={card.key} delay={(index % 3) * 70} className="h-full">
                   <a
                     href={industryHref(appLocale, card.key)}
                     className="group card-border-glow block h-full rounded-[24px] border border-line bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple/20 hover:shadow-[0_26px_80px_-58px_rgba(139,92,246,0.78)] focus:outline-hidden focus:ring-2 focus:ring-brand-purple/20"
                   >
                     <div className="flex items-start justify-between gap-4">
-                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-2xl">
-                        {card.icon}
+                      <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-soft text-brand-purple">
+                        {createElement(industryIcons[card.key], { size: 23, "aria-hidden": true })}
                       </span>
                       <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand-purple transition-transform group-hover:translate-x-0.5">
                         <ArrowRight size={16} aria-hidden />
@@ -770,6 +712,7 @@ export default async function IndustriesIndexPage({ params }: { params: Promise<
                     href={projectHref(appLocale, project.key)}
                     className="group block h-full rounded-[22px] border border-line bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-brand-purple/20 hover:shadow-[0_22px_70px_-54px_rgba(139,92,246,0.72)] focus:outline-hidden focus:ring-2 focus:ring-brand-purple/20"
                   >
+                    <ProjectCover project={project.key} />
                     <p className="text-[12px] font-extrabold uppercase tracking-[0.18em] text-brand-purple">
                       {ui.project}
                     </p>

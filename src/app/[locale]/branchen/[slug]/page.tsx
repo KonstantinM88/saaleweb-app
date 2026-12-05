@@ -25,6 +25,7 @@ import { HotelLandingPage } from "@/widgets/industry-premium/HotelLandingPage";
 import { RestaurantLandingPage } from "@/widgets/industry-premium/RestaurantLandingPage";
 import { ConstructionLandingPage } from "@/widgets/industry-premium/ConstructionLandingPage";
 import { BeautyLandingPage } from "@/widgets/industry-premium/BeautyLandingPage";
+import { B2BLandingPage } from "@/widgets/industry-premium/B2BLandingPage";
 import { getPremiumIndustry } from "@/widgets/industry-premium/registry";
 import "@/widgets/industry-premium/premium.css";
 import { isMergedIndustrySlug } from "@/widgets/seo-landing/industryMerges";
@@ -182,6 +183,10 @@ export default async function IndustryPage({ params }: { params: Promise<Params>
 
     if (premium.kind === "construction") {
       return <ConstructionLandingPage content={premium.content} {...shared} />;
+    }
+
+    if (premium.kind === "b2b") {
+      return <B2BLandingPage content={premium.content} {...shared} />;
     }
 
     return <BeautyLandingPage content={premium.content} {...shared} />;

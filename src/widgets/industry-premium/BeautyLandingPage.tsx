@@ -1,3 +1,4 @@
+import { IndustryGuideLinks } from "@/widgets/industries-page/IndustryGuide";
 import { Fragment } from "react";
 import Image from "next/image";
 import {
@@ -240,8 +241,8 @@ export function BeautyLandingPage({
         </section>
 
         {/* ── SIGNATURE: THE BOOKING FLOW ──────────────────────── */}
-        <section
-          className="bty-night relative overflow-hidden py-16 md:py-24"
+        <section id="industry-demo"
+          className="scroll-mt-24 bty-night relative overflow-hidden py-16 md:py-24"
           aria-labelledby="bty-booking-title"
         >
           <div
@@ -964,6 +965,7 @@ export function BeautyLandingPage({
             </Reveal>
           </Container>
         </section>
+        <IndustryGuideLinks locale={locale} current="beauty" />
       </main>
       <Footer />
     </LocaleSlugsProvider>

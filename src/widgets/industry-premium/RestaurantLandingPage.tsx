@@ -1,3 +1,4 @@
+import { IndustryGuideLinks } from "@/widgets/industries-page/IndustryGuide";
 import { Fragment } from "react";
 import { ArrowRight, ArrowUpRight, Check, FileX2, ShieldCheck, Sparkles, Search } from "lucide-react";
 import type { AppLocale } from "@/i18n/routing";
@@ -218,7 +219,7 @@ export function RestaurantLandingPage({
         </section>
 
         {/* ── SIGNATURE: THE DIGITAL MENU ──────────────────────── */}
-        <section className="rest-night relative overflow-hidden py-16 md:py-24">
+        <section id="industry-demo" className="scroll-mt-24 rest-night relative overflow-hidden py-16 md:py-24">
           <div
             aria-hidden
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_84%_-8%,rgba(194,90,110,0.24),transparent_38%),radial-gradient(circle_at_0%_100%,rgba(139,92,246,0.20),transparent_36%)]"
@@ -675,6 +676,7 @@ export function RestaurantLandingPage({
             </Reveal>
           </Container>
         </section>
+        <IndustryGuideLinks locale={locale} current="restaurant" />
       </main>
       <Footer />
     </LocaleSlugsProvider>

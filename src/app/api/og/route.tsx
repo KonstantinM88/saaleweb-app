@@ -1,10 +1,13 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/shared/config/site";
 
-export const runtime = "edge";
+export const runtime = "nodejs";
 
 const WIDTH = 1200;
 const HEIGHT = 630;
+const LOCAL_FONT_PATH = join(process.cwd(), "src", "app", "api", "og", "Geist-Bold.ttf");
 
 /**
  * Loads a Google font subset that contains exactly the glyphs we render,
@@ -14,17 +17,19 @@ const HEIGHT = 630;
 async function loadGoogleFont(text: string): Promise<ArrayBuffer | null> {
   try {
     const url = `https://fonts.googleapis.com/css2?family=Inter:wght@700&text=${encodeURIComponent(text)}`;
-    const css = await (
-      await fetch(url, {
-        headers: {
-          "User-Agent":
-            "Mozilla/5.0 (Windows NT 6.1; rv:6.0) Gecko/20110814 Firefox/6.0",
-        },
-      })
-    ).text();
+    const signal = AbortSignal.timeout(2500);
+    const stylesheet = await fetch(url, {
+      headers: {
+        "User-Agent": "Mozilla/5.0 (Windows NT 6.1; rv:6.0) Gecko/20110814 Firefox/6.0",
+      },
+      signal,
+    });
+    if (!stylesheet.ok) return null;
+    const css = await stylesheet.text();
     const src = css.match(/src:\s*url\(([^)]+)\)\s*format\('(?:opentype|truetype)'\)/);
     if (!src) return null;
-    return await (await fetch(src[1])).arrayBuffer();
+    const font = await fetch(src[1], { signal });
+    return font.ok ? await font.arrayBuffer() : null;
   } catch {
     return null;
   }
@@ -33,7 +38,7 @@ async function loadGoogleFont(text: string): Promise<ArrayBuffer | null> {
 async function loadFont(text: string): Promise<ArrayBuffer> {
   const googleFont = await loadGoogleFont(text);
   if (googleFont) return googleFont;
-  return fetch(new URL("./Geist-Bold.ttf", import.meta.url)).then((res) => res.arrayBuffer());
+  return Uint8Array.from(await readFile(LOCAL_FONT_PATH)).buffer;
 }
 
 function OgMark() {

@@ -1,0 +1,62 @@
+.guide {
+  min-width: 0;
+  scroll-margin-top: 6rem;
+  padding: clamp(16px, 2.4vw, 27px);
+  border: 1px solid #383d3a;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(130deg,#283d39,#182224 70%);
+  box-shadow: 0 24px 60px -34px #233c38;
+}
+.question { font-size: clamp(1.05rem,2vw,1.3rem); font-weight: 720; line-height: 1.25; }
+.choices { display: flex; flex-wrap: wrap; gap: 5px; margin-block: 14px; }
+.choices label {
+  display: inline-flex; align-items: center; position: relative; min-height: 36px;
+  padding: 5px 10px; border: 1px solid #79908a; border-radius: 20px; color: #eef4ed;
+  font-size: .79rem; font-weight: 650; cursor: pointer;
+}
+.choices label:has(:checked) { color: #21362c; background: #dceacb; border-color: #dceacb; }
+.choices label:has(:focus-visible), .story a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.panel { display: none; }
+.guide:has([value="restaurant"]:checked) [data-example="restaurant"],
+.guide:has([value="hotel"]:checked) [data-example="hotel"],
+.guide:has([value="beauty"]:checked) [data-example="beauty"],
+.guide:has([value="construction"]:checked) [data-example="construction"],
+.guide:has([value="b2b"]:checked) [data-example="b2b"] { display: var(--active-layout, block); }
+.stage {
+  position: relative; display: grid; place-items: center; isolation: isolate; overflow: hidden;
+  height: clamp(155px, 18vw, 235px); border-radius: 12px;
+  background: repeating-linear-gradient(90deg, transparent 0 23px, #b0c3b029 23px 24px),
+    repeating-linear-gradient(0deg, transparent 0 23px, #b0c3b029 23px 24px), #39584e;
+}
+.photo { object-fit: cover; }
+[data-example="beauty"] .stage, [data-example="construction"] .stage { background: #f3f1ef; }
+[data-example="beauty"] .photo, [data-example="construction"] .photo { object-fit: contain; }
+.paper { width: min(78%,265px); padding: 14px 18px; transform: rotate(-2deg); background: #fffcf0; box-shadow: 4px 5px #cbd4c8, 8px 10px #829389; color: #243f36; }
+.paper span { display: flex; align-items: center; gap: 7px; padding-bottom: 8px; border-bottom: 1px solid #b3beb2; font: 600 .7rem var(--font-mono,monospace); }
+.paper strong { display: block; margin-top: 8px; font-size: 1.1rem; }
+.paper p { margin-top: 2px; font-size: .8rem; }
+.story { margin-top: 16px; }
+.story h2 { font-size: clamp(1.22rem,2.4vw,1.65rem); line-height: 1.15; font-weight: 700; }
+.story p { margin-block: 6px 12px; color: #d3ded7; font-size: .92rem; line-height: 1.5; }
+.story a, .related a { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; font-size: .87rem; font-weight: 680; }
+.story a { border-bottom: 1px solid #b4c7b9; }
+.related { width: min(calc(100% - 32px), 1120px); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; padding-block: 17px; }
+.related a { color: #55338b; text-underline-offset: 4px; }
+.related a:hover, .related a:focus-visible { text-decoration: underline; }
+.related svg, .story svg { flex-shrink: 0; }
+.guide[data-compact] { --active-layout: grid; padding: 16px; margin-bottom: 14px; border-radius: 16px; box-shadow: none; }
+.guide[data-compact] .question { font-size: 1.04rem; }
+.guide[data-compact] .choices { margin-block: 9px; }
+.guide[data-compact] .panel { grid-template-columns: minmax(0, 1fr) clamp(55px, 8vw, 90px); align-items: center; gap: 12px; }
+.guide[data-compact] .stage { order: 2; height: 72px; border-radius: 6px; }
+.guide[data-compact] .paper { width: 75%; padding: 6px; }
+.guide[data-compact] .paper span { justify-content: center; font-size: 0; gap: 0; }
+.guide[data-compact] .paper strong, .guide[data-compact] .paper p { display: none; }
+.guide[data-compact] .story { margin: 0; }
+.story h4 { font-size: .99rem; font-weight: 680; line-height: 1.25; }
+.browse { display: inline-flex; gap: 7px; align-items: center; padding-top: 10px; margin-top: 10px; border-top: 1px solid #6c8378; color: #d7e9ca; font-size: .82rem; font-weight: 650; }
+@media (prefers-reduced-motion: no-preference) {
+  .panel { animation: develop .36s ease-out both; }
+  @keyframes develop { from { opacity: .6; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+}
