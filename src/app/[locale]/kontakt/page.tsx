@@ -457,7 +457,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
           </Container>
         </section>
 
-        <section className="bg-surface py-16 md:py-24" aria-labelledby="local-seo-contact">
+        <section className="overflow-hidden bg-surface py-16 md:py-24" aria-labelledby="local-seo-contact">
           <Container>
             <div className="grid gap-9 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
               <Reveal>
@@ -513,7 +513,7 @@ export default async function ContactPage({ params }: { params: Promise<Params> 
               <Reveal delay={90} direction="zoom">
                 <div className="rounded-[30px] border border-line bg-dark p-5 text-white shadow-[0_30px_80px_-48px_rgba(17,24,39,0.9)] md:p-7">
                   <div className="rounded-[24px] border border-white/10 bg-white/6 p-5">
-                    <div className="mb-5 flex items-center justify-between">
+                    <div className="mb-5 flex flex-wrap items-center justify-between gap-3 min-[375px]:flex-nowrap min-[375px]:gap-0">
                       <div className="flex items-center gap-3">
                         <span className="grid h-11 w-11 place-items-center rounded-2xl bg-white text-[#6D28D9]">
                           <Bot size={21} aria-hidden />
