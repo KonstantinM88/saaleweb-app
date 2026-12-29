@@ -188,7 +188,18 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
 
             <div className="mx-auto mt-10 grid max-w-5xl gap-12 lg:grid-cols-[1fr_240px]">
               <div className="markdown min-w-0 max-w-3xl">
-                <ReactMarkdown remarkPlugins={[remarkGfm]} rehypePlugins={[rehypeSlug]}>
+                <ReactMarkdown
+                  remarkPlugins={[remarkGfm]}
+                  rehypePlugins={[rehypeSlug]}
+                  components={{
+                    // Wide tables scroll inside the article instead of widening the page on phones.
+                    table: ({ children }) => (
+                      <div className="overflow-x-auto" tabIndex={0}>
+                        <table>{children}</table>
+                      </div>
+                    ),
+                  }}
+                >
                   {post.content}
                 </ReactMarkdown>
 

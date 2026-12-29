@@ -1270,7 +1270,7 @@ export function PricingLandingPage({
                   {c.transparencyList.map((item) => (
                     <li key={item} className="flex gap-3 text-[14.5px] leading-relaxed text-muted">
                       <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-pink" />
-                      <BrandText text={item} />
+                      <span className="min-w-0"><BrandText text={item} /></span>
                     </li>
                   ))}
                 </ul>
@@ -1475,7 +1475,7 @@ function PricingPackageCard({
               {pkg.included.map((item) => (
                 <li key={item} className={cn("flex gap-2.5 text-[14px] leading-relaxed", featured ? "text-gray-200" : "text-ink")}>
                   <Check size={16} className="mt-0.5 shrink-0 text-emerald-500" aria-hidden />
-                  <BrandText text={item} />
+                  <span className="min-w-0"><BrandText text={item} /></span>
                 </li>
               ))}
             </ul>
