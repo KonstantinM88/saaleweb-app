@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/shared/config/site";
-import { robotsDisallow } from "@/shared/seo/crawl";
+import { robotsAllow, robotsDisallow } from "@/shared/seo/crawl";
 
 // Search, user-requested retrieval and model-development tokens published by
 // the respective AI providers. Explicit rules make the public-site policy
@@ -25,12 +25,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: [...aiUserAgents],
-        allow: "/",
+        allow: [...robotsAllow],
         disallow: [...robotsDisallow],
       },
       {
         userAgent: "*",
-        allow: "/",
+        allow: [...robotsAllow],
         disallow: [...robotsDisallow],
       },
     ],

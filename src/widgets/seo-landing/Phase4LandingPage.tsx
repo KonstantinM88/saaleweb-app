@@ -202,7 +202,7 @@ export function Phase4LandingPage({ page, locale, path, parent, schemaKind, area
     <>
       <Navbar />
       <JsonLd data={[schema, pageSchema, breadcrumbSchema(breadcrumbItems), faqPageSchema(page.faq)]} />
-      <main>
+      <main className="fit-headings">
         <Breadcrumbs items={uiCrumbs} />
 
         <section className="relative overflow-hidden pb-14 pt-8 md:pb-20 md:pt-12">

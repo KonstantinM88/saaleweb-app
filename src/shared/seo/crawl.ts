@@ -1,3 +1,5 @@
+// The longer /api/og rule wins over /api/, so link previews can load the OG images.
+export const robotsAllow = ["/", "/api/og"] as const;
 export const robotsDisallow = ["/api/", "/admin/"] as const;
 
 function matchesPathPrefix(pathname: string, prefix: string): boolean {

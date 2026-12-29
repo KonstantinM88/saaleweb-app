@@ -1376,6 +1376,16 @@ html.custom-cursor .project-gallery-dialog a {
   }
 }
 
+/* Long DE/RU compound words must not widen the page on narrow phones: any overflow
+   enlarges the mobile layout viewport and pushes fixed elements off screen. */
+@media (max-width: 399.98px) {
+  .fit-headings :is(h1, h2, h3) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    hyphenate-limit-chars: 12 5 4;
+  }
+}
+
 /* Blog article (markdown) styles */
 .markdown {
   @apply text-[16.5px] leading-[1.75] text-ink;

@@ -18,11 +18,11 @@ export function LegalPage({
         <Container>
           <Breadcrumbs items={[{ name: homeLabel, href: "/" }, { name: content.title }]} />
 
-          <article className="mx-auto max-w-3xl pb-20 pt-6 md:pb-28 md:pt-10">
+          <article className="fit-headings mx-auto max-w-3xl wrap-anywhere pb-20 pt-6 md:pb-28 md:pt-10">
             <p className="font-mono text-[13px] uppercase tracking-[0.08em] text-brand-pink">
               {content.eyebrow}
             </p>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-dark md:text-4xl">
+            <h1 className="mt-3 text-[clamp(24px,7.8vw,30px)] font-semibold tracking-tight text-dark max-md:leading-[1.2] md:text-4xl">
               {content.title}
             </h1>
             <p className="mt-3 text-[14px] text-muted">{content.updated}</p>
