@@ -3,6 +3,7 @@ import { routing, type AppLocale } from "@/i18n/routing";
 import { getPathname } from "@/i18n/navigation";
 import { siteConfig } from "@/shared/config/site";
 import { cities } from "@/shared/config/cities";
+import { getReviewedLastModified } from "@/shared/config/editorial";
 import { getBlogSlugGroups, getCategorySlugGroups } from "@/entities/blog/api";
 import { prisma } from "@/lib/prisma";
 import { isSitemapIndexablePath } from "@/shared/seo/crawl";
@@ -20,6 +21,7 @@ function entriesForLocalizedUrls(
   languages: Record<string, string>,
   priority: number,
   changeFrequency: Entry["changeFrequency"],
+  lastModified?: string,
 ): MetadataRoute.Sitemap {
   const alternates = {
     ...languages,
@@ -36,12 +38,16 @@ function entriesForLocalizedUrls(
     })
     .map((url) => ({
       url,
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency,
       priority,
       alternates: { languages: alternates },
     }));
 }
 
+// lastmod is emitted only where a truthful date exists. Blog posts and projects
+// stay undated: content syncs and publish toggles bump their `updatedAt` without
+// a content change, and synced `publishedAt` values predate the actual texts.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const entries: MetadataRoute.Sitemap = [];
 
@@ -80,7 +86,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ]),
     );
     entries.push(
-      ...entriesForLocalizedUrls(languages, 0.6, "monthly"),
+      ...entriesForLocalizedUrls(languages, 0.6, "monthly", getReviewedLastModified("location", city.slug)),
     );
   }
 
@@ -92,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         abs(getPathname({ locale: l, href: { pathname: "/leistungen/[slug]", params: { slug: slugs[l] } } })),
       ]),
     );
-    entries.push(...entriesForLocalizedUrls(languages, 0.85, "monthly"));
+    entries.push(...entriesForLocalizedUrls(languages, 0.85, "monthly", getReviewedLastModified("service", slugs.de)));
   }
 
   for (const slugs of getSeoIndustrySlugGroups()) {
